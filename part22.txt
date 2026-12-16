@@ -1,4 +1,50 @@
-ast("그 검색어… 남자친구가 보면 좋아하겠다 💚")}
+b.addEventListener("click",function(){
+      var h=SF_HISTORY[parseInt(b.getAttribute("data-sf-row"),10)];
+      toast(h.toast);
+      if(/남자친구|데이트/.test(h.q))heartsRain();
+    });
+  });
+}
+renderSfHistory();
+var SF_TABS=[
+  {site:"케이크 예약",title:"거북이 케이크 주문제작 — 2월 14일 픽업",desc:"문구: \"생일 축하해 💚\" · 예약 확정 전",toast:"케이크 문구까지 정해뒀어요 🎂"},
+  {site:"쇼핑",title:"커플 후드 — 민트 / 크림 두 벌",desc:"장바구니에 담아둠. 남자친구 사이즈는 비밀로 알아냄",toast:"장바구니에 커플 후드가 있어요 👕"},
+  {site:"지도",title:"거북이 케이크 파는 카페",desc:"다음엔 남자친구랑 가기로 약속함 💚",toast:"다음엔 남자친구랑 가는 카페 ☕"},
+  {site:"검색",title:"\"남자친구 선물\" 검색 결과",desc:"선물 후보 비교 중… 몰래 보는 중 🙈",toast:"선물 후보 비교 중이었어요 🎁"}
+];
+$("#sf-tabs-view").innerHTML=SF_TABS.map(function(t,i){
+  return '<button class="tab-card" data-tab="'+i+'"><div class="t-site">'+t.site+'</div><div class="t-title">'+t.title+'</div><div class="t-desc">'+t.desc+"</div></button>";
+}).join("");
+$$("[data-tab]").forEach(function(b){
+  b.addEventListener("click",function(){toast(SF_TABS[parseInt(b.getAttribute("data-tab"),10)].toast)});
+});
+$("#sf-fav").innerHTML=[
+  ["🎂","남자친구 생일 선물 리스트","메모 앱이랑 연동 중"],
+  ["🐢","거북이 케이크 예약 페이지","즐겨찾기 1번"],
+  ["💚","데이트 코스 모음","몰래 즐겨찾기 🙈"]
+].map(function(f){
+  return '<button class="sf-row" data-fav="'+f[1]+'"><span class="s-ico2" style="background:#eef3ee">'+f[0]+'</span><span class="s-mid"><span class="s-q" style="display:block">'+f[1]+'</span><span class="s-sub">'+f[2]+"</span></span></button>";
+}).join("");
+$$("[data-fav]").forEach(function(b){
+  b.addEventListener("click",function(){toast(b.getAttribute("data-fav")+" 💚")});
+});
+$$("#sf-tabs button").forEach(function(b){
+  b.addEventListener("click",function(){
+    $$("#sf-tabs button").forEach(function(x){x.classList.remove("on");x.style.background="";x.style.color=""});
+    b.classList.add("on");b.style.background="#1c7ef2";b.style.color="#fff";
+    var k=b.getAttribute("data-sf");
+    $("#sf-history").style.display=k==="history"?"block":"none";
+    $("#sf-tabs-view").style.display=k==="tabs"?"block":"none";
+    $("#sf-fav").style.display=k==="fav"?"block":"none";
+  });
+});
+$("#sf-form").addEventListener("submit",function(e){
+  e.preventDefault();
+  var q=$("#sf-text").value.trim();if(!q)return;
+  $("#sf-text").value="";
+  SF_HISTORY.unshift({q:q.replace(/</g,"&lt;"),sub:"지금 · 검색",ico:"🔍",bg:"#eef3ee",toast:"검색 기록에 남았어요 🙈"});
+  renderSfHistory();
+  if(/남자친구|데이트|선물/.test(q)){heartsRain();toast("그 검색어… 남자친구가 보면 좋아하겠다 💚")}
   else toast("\""+q+"\" 검색했어요 (가짜 브라우저예요)");
 });
 
