@@ -1,0 +1,777 @@
+createElement("button");b.className="note-card";
+  b.innerHTML='<div class="n-date">'+n.date+"</div><h3>"+n.title+"</h3><p>"+n.body.replace(/<[^>]+>/g,"")+"</p>";
+  b.addEventListener("click",function(){
+    $("#note-title").textContent=n.title;
+    $("#note-body").innerHTML=n.body;
+    $("#note-detail").classList.add("open");
+  });
+  $("#note-list").prepend(b);
+});
+$("#note-count").textContent="메모 "+(NOTES.length+EXTRA_NOTES.length)+"개";
+var noteTaps=0;
+$("#note-body").addEventListener("click",function(){
+  noteTaps++;
+  if(noteTaps===3&&!$("#hidden-ps")){
+    var div=document.createElement("div");
+    div.className="hidden-ps show";div.id="hidden-ps";
+    div.innerHTML="P.S. 숨겨진 메모를 찾았네 🙈<br>사실 암호 0214는 건호 생일이야.<br>그리고 우리, 사귀고 있어 💚";
+    $("#note-body").appendChild(div);
+    toast("숨겨진 메모 발견 💚");
+  }
+});
+
+/* ================= hidden photo album + long press ================= */
+var favTaps=0,hiddenUnlocked=false;
+$$("#album-chip button").forEach(function(b){
+  b.addEventListener("click",function(){
+    if(b.getAttribute("data-album")==="fav"&&!hiddenUnlocked){
+      favTaps++;
+      if(favTaps>=5){
+        hiddenUnlocked=true;
+        $("#hidden-chip").style.display="";
+        toast("숨겨진 앨범이 열렸어요 🔒💚");
+      }
+    }
+  });
+});
+var SECRET=[
+  {src:IMG.secret_sunset,cap:"건호가 보내준 셀카. 노을보다 얼굴이 먼저 보임 💚"},
+  {src:IMG.secret_glance,cap:"옆으로 흘끗 보는 셀카. 이 표정 반칙"},
+  {src:IMG.secret_front,cap:"정면 셀카. 저장해두고 혼자 보기 🤫"},
+  {src:IMG.secret_glasses_hand,cap:"안경 셀카 1. 손으로 얼굴 가리기"},
+  {src:IMG.secret_glasses,cap:"안경 셀카 2. 건호 폰 고장 나서 내 폰으로 찍은 거 ㅋㅋ"},
+  {src:IMG.secret_duo_glasses,cap:"둘이서 안경 장난 셀카 💚 제일 좋아하는 사진"},
+  {src:IMG.secret_leather_close,cap:"가죽 재킷 셀카. 가까이서 찍은 버전"},
+  {src:IMG.secret_leather,cap:"가죽 재킷 셀카 2. 이 각도 좋아함"},
+  {src:IMG.secret_leather_wide,cap:"가죽 재킷 셀카 3. 다리까지 다 나옴 ㅋㅋ"},
+  {src:IMG.secret_dog,cap:"강아지랑 셀카. 둘 다 카메라 보는 중 🐶"},
+  {src:IMG.secret_dog_close,cap:"강아지한테 얼굴 묻힌 셀카"},
+  {src:IMG.secret_dog_kiss,cap:"강아지 뽀뽀 셀카. 흔들렸는데 그래서 더 좋음"},
+  {src:IMG.secret_sleeping,cap:"마지막은 건호가 몰래 찍은 나 ㅋㅋㅋ 자는 모습까지 찍어두다니… 💚"}
+];
+$("#hidden-chip").addEventListener("click",function(){
+  $("#photo-grid").innerHTML=SECRET.map(function(p){
+    return '<button data-secret="'+p.cap+'" aria-label="숨겨진 사진"><img src="'+p.src+'" alt="'+p.cap+'" loading="lazy"><span class="fav">🔒</span></button>';
+  }).join("");
+  $("#photo-count").textContent="숨겨진 앨범 · 사진 "+SECRET.length+"장 · 건호 셀카 모음 💚";
+  $$("#photo-grid button").forEach(function(b){
+    b.addEventListener("click",function(){
+      $("#lb-img").src=b.querySelector("img").src;
+      $("#lb-title").textContent="숨겨진 앨범 🔒";
+      $("#lb-cap").textContent=b.getAttribute("data-secret");
+      $("#lb-heart").classList.add("liked");
+      $("#lightbox").classList.add("open");
+    });
+  });
+});
+function longPress(el,fn){
+  var timer=null;
+  el.addEventListener("pointerdown",function(e){
+    timer=setTimeout(function(){fn(e)},650);
+  });
+  ["pointerup","pointerleave","pointercancel"].forEach(function(ev){
+    el.addEventListener(ev,function(){clearTimeout(timer)});
+  });
+}
+longPress($("#photo-grid"),function(e){
+  hearts(e.clientX,e.clientY);
+  toast("길게 눌렀네 🙈 즐겨찾기 ♥를 5번 눌러봐");
+});
+longPress($("#lock-time"),function(){
+  toast("암호 힌트: 남자친구 생일 🎂");
+});
+longPress($(".widget"),function(e){
+  hearts(e.clientX,e.clientY);
+  toast("건호 생일까지 카운트다운 중 💚");
+});
+
+/* ================= instagram DM ================= */
+var DM_PEOPLE={
+  keonho:{id:"keonho.zip",name:"건호❤️",img:IMG.keonho_profile,sub:"지금 활동 중 · 남자친구"},
+  seonghyeon:{id:"seonghyeon.zip",name:"성현",img:IMG.seonghyeon_1,sub:"1시간 전에 활동"},
+  martin:{id:"martin.zip",name:"마틴",img:IMG.martin_5,sub:"지금 활동 중"},
+  james:{id:"james.zip",name:"제임스 형",img:IMG.james_5,sub:"3시간 전에 활동"}
+};
+var DM_ROOMS={
+  keonho:{prev:"형 스토리 봤어? 나 태그해줘 💚",time:"지금",unread:2,msgs:[
+    ["time","어제 오후 10:24"],
+    ["them","형 오늘 게시물 사진 내가 골라준 거네 ㅎㅎ"],
+    ["me","응 네가 제일 예쁘다고 했잖아"],
+    ["them","댓글도 달았어. 확인했어?"],
+    ["me","봤어 ㅋㅋㅋ 마틴이 낭쮼 또 시작이래"],
+    ["them","틀린 말 아니잖아 💚"],
+    ["time","오늘 오후 5:40"],
+    ["them","형, 성현이 스토리에도 좋아요 눌렀더라?"],
+    ["me","그냥 친구니까 눌렀지 ㅋㅋ 질투해?"],
+    ["them","…조금. 내 스토리에는 하트 3개 눌러줘"],
+    ["me","알겠어 알겠어 💚💚💚"],
+    ["them","형 스토리 봤어? 나 태그해줘 💚"],
+    ["seen","읽음"]
+  ],replies:["형 답장 빠르네 ㅎㅎ 좋아 💚","나도 방금 형 생각하고 있었어","스토리 올리면 제일 먼저 볼게","사랑해 💚"]},
+  seonghyeon:{prev:"카페 사진 보냈어 📸",time:"1시간",unread:1,msgs:[
+    ["time","오늘 오후 4:12"],
+    ["them","주훈이 형, 카페 사진 보냈어요 📸"],
+    ["them","img:"+IMG.seonghyeon_3],
+    ["me","헐 잘 나왔다. 고마워!"],
+    ["them","건호한테 보여주면 또 질투하겠어요 ㅋㅋㅋ"],
+    ["me","그러게… 살짝만 보여줄게 🙈"]
+  ],replies:["ㅋㅋㅋㅋ","다음에 또 찍어줄게요, 형 📸","건호한테는 비밀이에요!"]},
+  martin:{prev:"내일 1교시 늦지 마",time:"3시간",msgs:[
+    ["time","오늘 오후 2:00"],
+    ["them","내일 1교시 늦지 마"],
+    ["me","응, 건호 깨워서 갈게"],
+    ["them","그래. 둘이 손잡고 오지 말고 ㅋㅋ"]
+  ],replies:["좋아","강의실에서 보자"]},
+  james:{prev:"커플 사진 찍어줄게 📸",time:"어제",msgs:[
+    ["time","어제 오후 8:31"],
+    ["them","다음에 둘이 커플 사진 찍어줄게 📸"],
+    ["me","형 진짜요? 건호한테 말해둘게요"],
+    ["them","ㅎㅎ 낭쮼 커플 사진 가자"]
+  ],replies:["기대해 📸","ㅎㅎ 좋아"]}
+};
+var dmCurrent="keonho",dmReplyIdx={};
+function dmBubble(who,text){
+  if(who==="time")return '<div class="dm-time">'+text+"</div>";
+  if(who==="seen")return '<div class="dm-seen">'+text+"</div>";
+  var me=who==="me",p=DM_PEOPLE[dmCurrent];
+  var body;
+  if(text.indexOf("img:")===0)body='<div class="dm-bubble photo"><img src="'+text.slice(4)+'" alt="DM 사진"></div>';
+  else if(text==="♥")body='<div class="dm-heart" style="color:#ff3040">♥</div>';
+  else body='<div class="dm-bubble">'+text+"</div>";
+  return '<div class="dm-msg'+(me?" me":"")+'">'+(me?"":'<img class="ava" src="'+p.img+'" alt="'+p.name+'">')+body+"</div>";
+}
+function renderDmList(){
+  $("#dm-list").innerHTML=Object.keys(DM_ROOMS).map(function(k){
+    var p=DM_PEOPLE[k],r=DM_ROOMS[k];
+    var active=p.sub.indexOf("지금 활동 중")===0;
+    return '<button class="dm-row'+(r.unread?" unread":"")+'" data-dm="'+k+'"><span class="dm-ava-wrap"><img class="dm-ava" src="'+p.img+'" alt="'+p.name+'">'
+      +(active?'<span class="dm-active"></span>':"")+"</span>"
+      +'<span class="d-mid"><span class="d-name">'+p.id+'</span><span class="d-prev" style="display:block">'+r.prev+" · "+r.time+"</span></span>"
+      +(r.unread?'<span class="dm-dot"></span>':"")
+      +'<span class="dm-cam"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 8h3l1.6-2.6h6.8L17 8h3a1.5 1.5 0 0 1 1.5 1.5v8A1.5 1.5 0 0 1 20 19H4a1.5 1.5 0 0 1-1.5-1.5v-8A1.5 1.5 0 0 1 4 8z"/><circle cx="12" cy="13" r="3.6"/></svg></span></button>';
+  }).join("");
+  $$("[data-dm]").forEach(function(b){
+    b.addEventListener("click",function(){openDmRoom(b.getAttribute("data-dm"))});
+  });
+}
+function openDmRoom(key){
+  dmCurrent=key;
+  var p=DM_PEOPLE[key],r=DM_ROOMS[key];
+  r.unread=0;
+  $("#dm-room-ava").src=p.img;
+  $("#dm-room-name").textContent=p.id;
+  $("#dm-room-sub").textContent=p.sub;
+  $("#dm-scroll").innerHTML='<div style="text-align:center;padding:8px 0 16px"><img src="'+p.img+'" alt="'+p.name+'" style="width:82px;height:82px;border-radius:50%;object-fit:cover;margin:0 auto"><div style="font-weight:900;margin-top:9px">'+p.name+'</div><div style="font-size:12px;color:#8a8f94">'+p.id+" · 같은 대학</div></div>"
+    +r.msgs.map(function(m){return dmBubble(m[0],m[1])}).join("");
+  var quick=key==="keonho"?["사랑해 💚","스토리 봤어?","질투하지 마 ㅋㅋ"]
+    :key==="james"?["넵 형!","감사해요 형","ㅋㅋㅋㅋ"]
+    :key==="martin"?["ㅇㅇ 알겠어","고마워 ㅋㅋ","ㅋㅋㅋㅋ"]
+    :["ㅋㅋㅋㅋ","좋아!","고마워"];
+  $("#dm-quick").innerHTML=quick.map(function(t){return '<button type="button">'+t+"</button>"}).join("");
+  $$("#dm-quick button").forEach(function(b){
+    b.addEventListener("click",function(){
+      $("#dm-text").value=b.textContent;
+      $("#dm-form").dispatchEvent(new Event("submit",{cancelable:true,bubbles:true}));
+    });
+  });
+  $("#ig-room").classList.add("open");
+  var sc=$("#dm-scroll");sc.scrollTop=sc.scrollHeight;
+  renderDmList();
+  syncInstaBadge();
+}
+renderDmList();
+$("#ig-dm-open").addEventListener("click",function(){
+  $("#ig-dm").classList.add("open");
+});
+$("#ig-dm-back").addEventListener("click",function(){$("#ig-dm").classList.remove("open")});
+$("#ig-req-open").addEventListener("click",function(){$("#ig-req").classList.add("open")});
+$("#ig-req-back").addEventListener("click",function(){$("#ig-req").classList.remove("open")});
+$("#ig-req-row").addEventListener("click",function(){$("#ig-req-room").classList.add("open")});
+$("#ig-req-room-back").addEventListener("click",function(){$("#ig-req-room").classList.remove("open")});
+$("#ig-req-del").addEventListener("click",function(){toast("삭제했어요. 주훈이는 답장 안 해요 🐢");$("#ig-req-room").classList.remove("open");$("#ig-req").classList.remove("open")});
+$("#ig-req-block").addEventListener("click",function(){toast("차단했어요. 건호가 좋아하겠네 💚");$("#ig-req-room").classList.remove("open");$("#ig-req").classList.remove("open")});
+$("#ig-req-acc").addEventListener("click",function(){toast("수락했어요. 건호한테는 비밀이에요 🤫");$("#ig-req-room").classList.remove("open");$("#ig-req").classList.remove("open")});
+$("#ig-room-back").addEventListener("click",function(){$("#ig-room").classList.remove("open")});
+$("#dm-call").addEventListener("click",function(){
+  if(dmCurrent==="keonho")outgoingKeonho();
+  else toast("음성 통화는 건호랑만 해요 💚");
+});
+function dmSend(text){
+  var sc=$("#dm-scroll");
+  sc.insertAdjacentHTML("beforeend",dmBubble("me",text.replace(/</g,"&lt;")));
+  sc.scrollTop=sc.scrollHeight;
+  var room=DM_ROOMS[dmCurrent],idx=dmReplyIdx[dmCurrent]||0;
+  dmReplyIdx[dmCurrent]=idx+1;
+  var rep=/사랑해/.test(text)&&dmCurrent==="keonho"?"나도 사랑해 💚💚 캡처했어":room.replies[idx%room.replies.length];
+  setTimeout(function(){
+    sc.insertAdjacentHTML("beforeend",dmBubble("them",rep));
+    sc.scrollTop=sc.scrollHeight;
+    if(/사랑해/.test(text)&&dmCurrent==="keonho")heartsRain();
+  },1200);
+}
+$("#dm-form").addEventListener("submit",function(e){
+  e.preventDefault();
+  var t=$("#dm-text").value.trim();if(!t)return;
+  $("#dm-text").value="";dmSend(t);
+});
+$("#dm-heart-btn").addEventListener("click",function(e){
+  hearts(e.clientX,e.clientY);dmSend("♥");
+});
+
+/* ================= stories ================= */
+var STORIES=[
+  {key:"me",name:"내 스토리",img:IMG.juhoon_9,ava:IMG.juhoon_9,slides:[
+    {img:IMG.juhoon_2,cap:"후드 입은 날 🐢",when:"2시간 전"},
+    {img:IMG.juhoon_10,cap:"강의 끝나고 계단에서",when:"1시간 전"},
+    {img:IMG.group_15,cap:"복도에서 다 같이 📸",when:"32분 전"}]},
+  {key:"keonho",name:"keonho.zip",img:IMG.keonho_profile,ava:IMG.keonho_profile,cf:true,slides:[
+    {img:IMG.duo_new_10,cap:"형 봐줘 💚",when:"32분 전"},
+    {img:IMG.keonho_studio,cap:"연습 전… 형 보고 싶다",when:"20분 전"},
+    {img:IMG.keonho_banana,cap:"형 자는 중 🍌 깨울까 말까",when:"12분 전"},
+    {img:IMG.juhoon_suit,cap:"친한 친구만 보는 스토리 🤫 형만 봐",when:"5분 전"}]},
+  {key:"seonghyeon",name:"seonghyeon.zip",img:IMG.seonghyeon_3,ava:IMG.seonghyeon_3,slides:[
+    {img:IMG.seonghyeon_2,cap:"카페 ☕ 사진 잘 찍어주는 사람 구함",when:"3시간 전"},
+    {img:IMG.seonghyeon_4,cap:"밤 산책 중 🌙",when:"2시간 전"},
+    {img:IMG.duo_3,cap:"주훈이 형이랑 브이 셀카 ✌️",when:"1시간 전"}]},
+  {key:"martin",name:"martin.zip",img:IMG.member_10,ava:IMG.member_10,slides:[
+    {img:IMG.martin_5,cap:"내일 1교시. 지각 금지",when:"5시간 전"},
+    {img:IMG.martin_2,cap:"오늘의 코디 체크",when:"4시간 전"}]},
+  {key:"james",name:"james.zip",img:IMG.member_12,ava:IMG.member_12,slides:[
+    {img:IMG.james_5,cap:"오늘의 사진 📸",when:"7시간 전"},
+    {img:IMG.james_2,cap:"계단에서 한 컷",when:"6시간 전"}]}
+];
+$("#stories").innerHTML=STORIES.map(function(s,i){
+  return '<button class="story'+(s.cf?" cf":"")+'" data-story="'+i+'"><span class="s-ring"><img src="'+s.img+'" alt="'+s.name+' 스토리">'
+    +'</span><span class="s-label">'+s.name+"</span></button>";
+}).join("");
+var storyIdx=0,slideIdx=0,storyTimer=null;
+function showSlide(){
+  var s=STORIES[storyIdx],sl=s.slides[slideIdx];
+  $("#story-img").src=sl.img;
+  $("#story-ava").src=s.ava;
+  $("#story-name").textContent=s.name+(s.cf?" · 친한 친구 💚":"");
+  $("#story-when").textContent=sl.when;
+  $("#story-cap").textContent=sl.cap;
+  $("#story-like").classList.remove("liked");
+  $("#story-bars").innerHTML=s.slides.map(function(_,i){
+    return '<i class="'+(i<slideIdx?"done":i===slideIdx?"now":"")+'"><b></b></i>';
+  }).join("");
+  clearTimeout(storyTimer);
+  storyTimer=setTimeout(nextSlide,4600);
+}
+function nextSlide(){
+  var s=STORIES[storyIdx];
+  if(slideIdx<s.slides.length-1){slideIdx++;showSlide()}
+  else if(storyIdx<STORIES.length-1){storyIdx++;slideIdx=0;showSlide()}
+  else closeStory();
+}
+function closeStory(){clearTimeout(storyTimer);$("#story-view").classList.remove("open")}
+$$("[data-story]").forEach(function(b){
+  b.addEventListener("click",function(){
+    storyIdx=parseInt(b.getAttribute("data-story"),10);slideIdx=0;
+    b.classList.add("seen");
+    $("#story-view").classList.add("open");showSlide();
+  });
+});
+$("#story-next").addEventListener("click",nextSlide);
+$("#story-prev").addEventListener("click",function(){
+  if(slideIdx>0){slideIdx--;showSlide()}
+  else if(storyIdx>0){storyIdx--;slideIdx=0;showSlide()}
+});
+$("#story-close").addEventListener("click",closeStory);
+$("#story-like").addEventListener("click",function(e){
+  this.classList.toggle("liked");
+  if(this.classList.contains("liked")){
+    hearts(e.clientX,e.clientY);
+    toast(STORIES[storyIdx].key==="keonho"?"건호 스토리에 하트 💚 (3개 눌러달래요)":"스토리에 좋아요를 눌렀어요");
+  }
+});
+$("#story-form").addEventListener("submit",function(e){
+  e.preventDefault();
+  var t=$("#story-text").value.trim();if(!t)return;
+  $("#story-text").value="";
+  toast(STORIES[storyIdx].key==="keonho"?"건호한테 답장을 보냈어요 💚 DM 확인해 보세요":"답장을 보냈어요");
+  closeStory();
+});
+
+/* ================= follow / unfollow easter egg ================= */
+var sheet=document.createElement("div");
+sheet.id="follow-sheet";
+sheet.innerHTML='<div class="follow-box"><h3 id="follow-title">팔로잉</h3><div class="f-sub" id="follow-sub">4명 · 같은 대학 친구들</div>'
+  +'<div class="f-tabs"><button id="f-tab-followers">팔로워</button><button id="f-tab-following" class="on">팔로잉</button></div>'
+  +'<div id="follow-list"></div>'
+  +'<div style="text-align:center;padding:14px"><button id="follow-close" style="font-weight:800;color:#0095f6;padding:12px 26px;min-height:46px">닫기</button></div></div>';
+$("#screen").appendChild(sheet);
+var FOLLOWING=[
+  {key:"keonho",id:"keonho.zip",name:"건호❤️",img:IMG.keonho_profile},
+  {key:"seonghyeon",id:"seonghyeon.zip",name:"성현",img:IMG.seonghyeon_1},
+  {key:"martin",id:"martin.zip",name:"마틴",img:IMG.martin_5},
+  {key:"james",id:"james.zip",name:"제임스 형",img:IMG.james_5}
+];
+var FOLLOWERS=[
+  {key:"keonho",id:"keonho.zip",name:"건호❤️",img:IMG.keonho_profile,mutual:true},
+  {key:"seonghyeon",id:"seonghyeon.zip",name:"성현",img:IMG.seonghyeon_1,mutual:true},
+  {key:"martin",id:"martin.zip",name:"마틴",img:IMG.martin_5,mutual:true},
+  {key:"james",id:"james.zip",name:"제임스 형",img:IMG.james_5,mutual:true},
+  {key:"jimin",id:"jimin.zip",name:"지민 · 같은 반",txt:"지",color:"#5b8def"},
+  {key:"seoyeon",id:"seoyeon.zip",name:"서연 · 같은 조",txt:"서",color:"#e94f7a"},
+  {key:"minjun",id:"minjun.zip",name:"민준 · 같은 반",txt:"민",color:"#37b8a5"},
+  {key:"haeun",id:"haeun.zip",name:"하은 · 같은 조",txt:"하",color:"#f28c28"}
+];
+var followingState={},followBackState={},followMode="following";
+function renderFollowers(){
+  $("#follow-list").innerHTML=FOLLOWERS.map(function(f){
+    var back=f.mutual||followBackState[f.key];
+    var ava=f.img?'<img src="'+f.img+'" alt="'+f.name+'">'
+      :'<span class="f-ava-txt" style="background:'+f.color+'">'+f.txt+"</span>";
+    return '<div class="follow-row">'+ava+'<div class="f-mid"><button class="f-id" data-user="'+f.id+'">'+f.id+'</button><div class="f-name">'+f.name+'</div></div>'
+      +'<button class="f-btn'+(back?"":" unfollowed")+'" data-followback="'+f.key+'">'+(back?"팔로잉":"맞팔로우")+"</button></div>";
+  }).join("")+'<p style="text-align:center;font-size:12px;color:#9aa0a6;padding:12px 30px 2px">외 206명</p>';
+  $$("[data-followback]").forEach(function(b){
+    b.addEventListener("click",function(){
+      var key=b.getAttribute("data-followback");
+      var f=FOLLOWERS.filter(function(x){return x.key===key})[0];
+      if(f.mutual){toast("이미 서로 팔로우 중이에요 💚");return}
+      followBackState[key]=!followBackState[key];
+      renderFollowers();
+      toast(followBackState[key]?"맞팔로우했어요":"팔로우를 취소했어요");
+    });
+  });
+}
+function openFollowSheet(mode){
+  followMode=mode;
+  $("#follow-title").textContent=mode==="followers"?"팔로워":"팔로잉";
+  $("#follow-sub").textContent=mode==="followers"?"214명":"4명 · 같은 대학 친구들";
+  $("#f-tab-followers").classList.toggle("on",mode==="followers");
+  $("#f-tab-following").classList.toggle("on",mode==="following");
+  if(mode==="followers")renderFollowers();else renderFollowing();
+  sheet.classList.add("open");
+}
+function renderFollowing(){
+  $("#follow-list").innerHTML=FOLLOWING.map(function(f){
+    var off=followingState[f.key];
+    return '<div class="follow-row"><img src="'+f.img+'" alt="'+f.name+'"><div class="f-mid"><button class="f-id" data-user="'+f.id+'">'+f.id+'</button><div class="f-name">'+f.name+'</div></div>'
+      +'<button class="f-btn'+(off?" unfollowed":"")+'" data-follow="'+f.key+'">'+(off?"팔로우":"팔로잉")+"</button></div>";
+  }).join("");
+  $$("[data-follow]").forEach(function(b){
+    b.addEventListener("click",function(){toggleFollow(b.getAttribute("data-follow"))});
+  });
+}
+renderFollowing();
+$("#f-tab-followers").addEventListener("click",function(){openFollowSheet("followers")});
+$("#f-tab-following").addEventListener("click",function(){openFollowSheet("following")});
+$("#follow-close").addEventListener("click",function(){sheet.classList.remove("open")});
+sheet.addEventListener("click",function(e){if(e.target===sheet)sheet.classList.remove("open")});
+var statEls=$$(".ig-stats div");
+if(statEls[1]){
+  statEls[1].style.cursor="pointer";
+  statEls[1].addEventListener("click",function(){openFollowSheet("followers")});
+}
+if(statEls[2]){
+  statEls[2].style.cursor="pointer";
+  statEls[2].addEventListener("click",function(){openFollowSheet("following")});
+}
+/* 팔로워·팔로잉 숫자를 누르면 목록이 열려요 */
+
+/* ================= safari ================= */
+var SF_HISTORY=[
+  {q:"남자친구 생일 선물 추천",sub:"오늘 오후 6:02 · 검색",ico:"🎁",bg:"#fff3e0",toast:"선물 후보는 메모 앱에 정리해뒀어요 🎂"},
+  {q:"남자친구랑 데이트 코스 서울",sub:"오늘 오후 5:47 · 검색",ico:"💚",bg:"#e8f5e9",toast:"데이트 코스 후보 저장해뒀어요 💚"},
+  {q:"거북이 케이크 주문제작 예약",sub:"오늘 오후 5:30 · 방문",ico:"🐢",bg:"#e8f5e9",toast:"2월 14일 예약 페이지예요 🎂"},
+  {q:"남자친구 질투할 때 달래는 법",sub:"어제 오후 11:58 · 검색",ico:"🙈",bg:"#fdeef1",toast:"답: 전화 받아주기 + 사랑해 말하기 💚"},
+  {q:"남자친구랑 카페 데이트 맛집",sub:"어제 오후 11:55 · 검색",ico:"☕",bg:"#efebe9",toast:"카페 후보 3곳 저장해뒀어요 ☕"},
+  {q:"커플 후드 새 색깔 추천",sub:"어제 오후 9:12 · 검색",ico:"👕",bg:"#e3f2fd",toast:"남자친구랑 커플 후드 쇼핑 중"},
+  {q:"데이트할 때 듣는 플레이리스트 추천",sub:"그저께 · 검색",ico:"🎵",bg:"#f3e5f5",toast:"플레이리스트에 곡 추가했어요 🎤"},
+  {q:"2월 14일 날씨 서울",sub:"그저께 · 검색",ico:"☀️",bg:"#fff8e1",toast:"남자친구 생일 날씨 미리 확인 중"}
+];
+function renderSfHistory(){
+  $("#sf-history").innerHTML='<div class="kakao-sub" style="color:#8a8f94">최근 검색 기록</div>'
+    +SF_HISTORY.map(function(h,i){
+      return '<button class="sf-row" data-sf-row="'+i+'"><span class="s-ico2" style="background:'+h.bg+'">'+h.ico+'</span><span class="s-mid"><span class="s-q" style="display:block">'+h.q+'</span><span class="s-sub">'+h.sub+"</span></span></button>";
+    }).join("")
+    +'<p style="text-align:center;font-size:12px;color:#9aa0a6;padding:16px 30px">검색 기록은 지우지 않았어요. 남자친구가 봐도 되는 것만… 아마도 🙈</p>';
+  $$("[data-sf-row]").forEach(function(b){
+    b.addEventListener("click",function(){
+      var h=SF_HISTORY[parseInt(b.getAttribute("data-sf-row"),10)];
+      toast(h.toast);
+      if(/남자친구|데이트/.test(h.q))heartsRain();
+    });
+  });
+}
+renderSfHistory();
+var SF_TABS=[
+  {site:"케이크 예약",title:"거북이 케이크 주문제작 — 2월 14일 픽업",desc:"문구: \"생일 축하해 💚\" · 예약 확정 전",toast:"케이크 문구까지 정해뒀어요 🎂"},
+  {site:"쇼핑",title:"커플 후드 — 민트 / 크림 두 벌",desc:"장바구니에 담아둠. 남자친구 사이즈는 비밀로 알아냄",toast:"장바구니에 커플 후드가 있어요 👕"},
+  {site:"지도",title:"거북이 케이크 파는 카페",desc:"다음엔 남자친구랑 가기로 약속함 💚",toast:"다음엔 남자친구랑 가는 카페 ☕"},
+  {site:"검색",title:"\"남자친구 선물\" 검색 결과",desc:"선물 후보 비교 중… 몰래 보는 중 🙈",toast:"선물 후보 비교 중이었어요 🎁"}
+];
+$("#sf-tabs-view").innerHTML=SF_TABS.map(function(t,i){
+  return '<button class="tab-card" data-tab="'+i+'"><div class="t-site">'+t.site+'</div><div class="t-title">'+t.title+'</div><div class="t-desc">'+t.desc+"</div></button>";
+}).join("");
+$$("[data-tab]").forEach(function(b){
+  b.addEventListener("click",function(){toast(SF_TABS[parseInt(b.getAttribute("data-tab"),10)].toast)});
+});
+$("#sf-fav").innerHTML=[
+  ["🎂","남자친구 생일 선물 리스트","메모 앱이랑 연동 중"],
+  ["🐢","거북이 케이크 예약 페이지","즐겨찾기 1번"],
+  ["💚","데이트 코스 모음","몰래 즐겨찾기 🙈"]
+].map(function(f){
+  return '<button class="sf-row" data-fav="'+f[1]+'"><span class="s-ico2" style="background:#eef3ee">'+f[0]+'</span><span class="s-mid"><span class="s-q" style="display:block">'+f[1]+'</span><span class="s-sub">'+f[2]+"</span></span></button>";
+}).join("");
+$$("[data-fav]").forEach(function(b){
+  b.addEventListener("click",function(){toast(b.getAttribute("data-fav")+" 💚")});
+});
+$$("#sf-tabs button").forEach(function(b){
+  b.addEventListener("click",function(){
+    $$("#sf-tabs button").forEach(function(x){x.classList.remove("on");x.style.background="";x.style.color=""});
+    b.classList.add("on");b.style.background="#1c7ef2";b.style.color="#fff";
+    var k=b.getAttribute("data-sf");
+    $("#sf-history").style.display=k==="history"?"block":"none";
+    $("#sf-tabs-view").style.display=k==="tabs"?"block":"none";
+    $("#sf-fav").style.display=k==="fav"?"block":"none";
+  });
+});
+$("#sf-form").addEventListener("submit",function(e){
+  e.preventDefault();
+  var q=$("#sf-text").value.trim();if(!q)return;
+  $("#sf-text").value="";
+  SF_HISTORY.unshift({q:q.replace(/</g,"&lt;"),sub:"지금 · 검색",ico:"🔍",bg:"#eef3ee",toast:"검색 기록에 남았어요 🙈"});
+  renderSfHistory();
+  if(/남자친구|데이트|선물/.test(q)){heartsRain();toast("그 검색어… 남자친구가 보면 좋아하겠다 💚")}
+  else toast("\""+q+"\" 검색했어요 (가짜 브라우저예요)");
+});
+
+/* ================= pinterest ================= */
+var PINS=[
+  {img:IMG.duo_new_4,cap:"건호 생일 선물 아이디어 1 — 둘이 찍은 사진 액자",sub:"보드: 건호 생일 선물 🎂",board:"gift",h:300},
+  {img:IMG.juhoon_7,cap:"체크 재킷 코디 참고",sub:"보드: 코디 참고",board:"style",h:290},
+  {img:IMG.keonho_5,cap:"웃는 사진 인화해서 편지에 넣기",sub:"보드: 건호 생일 선물 🎂",board:"gift",h:260},
+  {img:IMG.duo_5,cap:"장난꾸러기 포즈 참고 ㅋㅋ",sub:"보드: 코디 참고",board:"style",h:280},
+  {img:IMG.cake_1,cap:"거북이 케이크 디자인 참고 🐢",sub:"보드: 거북이 🐢",board:"turtle",h:250},
+  {img:IMG.juhoon_12,cap:"노란 셔츠 색감 메모",sub:"보드: 코디 참고",board:"style",h:270},
+  {img:IMG.member_4,cap:"사진 들고 있는 건호. 액자 후보 💚",sub:"보드: 건호 생일 선물 🎂",board:"gift",h:280},
+  {img:IMG.duo_new_1,cap:"밤 산책 사진 인화해서 액자 💚",sub:"보드: 건호 생일 선물 🎂",board:"gift",h:240},
+  {img:IMG.member_3,cap:"비니+선글라스 코디 참고",sub:"보드: 코디 참고",board:"style",h:300},
+  {img:IMG.group_3,cap:"다 같이 찍은 사진. 방에 붙이기",sub:"보드: 거북이 🐢",board:"turtle",h:230},
+  {img:IMG.juhoon_9,cap:"자판기 앞 구도 참고 📸",sub:"보드: 코디 참고",board:"style",h:290},
+  {img:IMG.duo_new_8,cap:"카페 데이트 사진 인화 후보 🍕",sub:"보드: 건호 생일 선물 🎂",board:"gift",h:270},
+  {img:IMG.duo_6,cap:"손 뻗어 찍는 구도 참고 ㅋㅋ",sub:"보드: 코디 참고",board:"style",h:250},
+  {img:IMG.group_16,cap:"동아리방 인테리어 참고",sub:"보드: 거북이 🐢",board:"turtle",h:240},
+  {img:IMG.member_9,cap:"연한 파랑 코디 색감 메모",sub:"보드: 코디 참고",board:"style",h:300},
+  {img:IMG.duo_new_7,cap:"카페 뒷모습 사진 인화 후보",sub:"보드: 건호 생일 선물 🎂",board:"gift",h:260},
+  {img:IMG.group_6,cap:"다 같이 셀카. 방에 붙이기 2",sub:"보드: 거북이 🐢",board:"turtle",h:230},
+  {img:IMG.member_12,cap:"캡 모자 코디 참고",sub:"보드: 코디 참고",board:"style",h:280}
+];
+var pinBoard="all";
+function renderPins(){
+  var list=PINS.filter(function(p){return pinBoard==="all"||p.board===pinBoard});
+  $("#pin-grid").innerHTML=list.map(function(p){
+    var i=PINS.indexOf(p);
+    return '<div class="pin-card"><img src="'+p.img+'" alt="'+p.cap+'" style="height:'+p.h+'px" loading="lazy">'
+      +'<button class="pin-save'+(p.saved?" saved":"")+'" data-pin-save="'+i+'">'+(p.saved?"저장됨":"저장")+"</button>"
+      +'<div class="p-cap">'+p.cap+'</div><div class="p-sub">'+p.sub+"</div></div>";
+  }).join("");
+  $$("[data-pin-save]").forEach(function(b){
+    b.addEventListener("click",function(e){
+      var p=PINS[parseInt(b.getAttribute("data-pin-save"),10)];
+      p.saved=!p.saved;
+      if(p.saved){hearts(e.clientX,e.clientY);toast("보드에 저장했어요 📌")}
+      renderPins();
+    });
+  });
+}
+renderPins();
+$$("#pin-chip button").forEach(function(b){
+  b.addEventListener("click",function(){
+    $$("#pin-chip button").forEach(function(x){x.classList.remove("on");x.style.background="#fdeef1";x.style.color="#c4001d"});
+    b.classList.add("on");b.style.background="#e60023";b.style.color="#fff";
+    pinBoard=b.getAttribute("data-pin");renderPins();
+  });
+});
+
+/* ================= everytime (에타) ================= */
+(function(){
+  /* ---- timetable ---- */
+  var TT_DAYS=["월","화","수","목","금"];
+  var TT=[
+    {d:0,h:10,span:2,name:"안무 실습 💚",sub:"건호랑 같은 조",bg:"#d9efdd",fg:"#1e5c2e"},
+    {d:0,h:14,span:1,name:"작곡 워크숍",sub:"예술관 302",bg:"#fdeeda",fg:"#8a5a12"},
+    {d:1,h:9,span:1,name:"보컬 실습",sub:"음악관 201",bg:"#e3e9fb",fg:"#2c4390"},
+    {d:1,h:13,span:1,name:"사진학 개론 💚",sub:"교양 · 건호랑 같이",bg:"#d9efdd",fg:"#1e5c2e"},
+    {d:2,h:10,span:2,name:"안무 실습 💚",sub:"건호랑 같은 조",bg:"#d9efdd",fg:"#1e5c2e"},
+    {d:2,h:15,span:1,name:"일본어 회화",sub:"인문관 105",bg:"#fbe3ee",fg:"#8f2c5c"},
+    {d:3,h:11,span:1,name:"음악 이론",sub:"음악관 304",bg:"#e6e0f7",fg:"#4c3485"},
+    {d:3,h:14,span:1,name:"반려동물과 인간 💚",sub:"교양 · 건호랑 같이",bg:"#e8f3e2",fg:"#3d6b22"},
+    {d:4,h:10,span:1,name:"보컬 실습",sub:"음악관 201",bg:"#e3e9fb",fg:"#2c4390"},
+    {d:4,h:13,span:2,name:"합주 💚",sub:"건호랑 같은 조",bg:"#d9efdd",fg:"#1e5c2e"},
+    {d:4,h:16,span:1,name:"동아리 연습",sub:"끝나고 같이 밥",bg:"#fdf3d7",fg:"#7d6410"}
+  ];
+  var todayIdx=(new Date().getDay()+6)%7;
+  var ttHtml="<div></div>"+TT_DAYS.map(function(d,i){
+    return '<div class="tt-dow'+(i===todayIdx?" today":"")+'">'+d+"</div>";
+  }).join("");
+  for(var h=9;h<=16;h++){
+    ttHtml+='<div class="tt-time">'+h+"</div>";
+    for(var d=0;d<5;d++){
+      ttHtml+='<div class="tt-cell">';
+      for(var k=0;k<TT.length;k++){
+        var c=TT[k];
+        if(c.d===d&&c.h===h){
+          ttHtml+='<div class="tt-class" style="background:'+c.bg+";color:"+c.fg+";height:calc("+(c.span*100)+'% - 4px);z-index:2">'+c.name+"<small>"+c.sub+"</small></div>";
+        }
+      }
+      ttHtml+="</div>";
+    }
+  }
+  $("#tt-grid").innerHTML=ttHtml;
+
+  /* ---- posts ---- */
+  var ETA_POSTS=[
+    {hot:true,when:"12/16 21:04",likes:186,scraps:72,cmtCount:5,
+     title:"실음과 후드남이랑 캡모자남 맨날 붙어다니는 거 나만 봄?",
+     body:"강의 끝나면 캡모자남이 후드남 가방 들어주고, 학식 가면 후드남이 새우 까줌.\n둘이 후드티도 번갈아 입는 것 같던데… 색만 다르고 같은 디자인임.\n이거 나만 눈치챈 거 아니지?",
+     cmts:[
+       {who:"익명1",text:"그 후드티 커플티임. 지난주엔 반대로 입고 옴",when:"21:11"},
+       {who:"익명2",text:"도서관에서 둘이 이어폰 나눠 끼고 자는 것도 봄 ㅋㅋ",when:"21:18"},
+       {who:"익명3",text:"후드남이 캡모자남한테만 웃어주는 거 실화냐",when:"21:26"},
+       {who:"익명4",text:"둘 다 귀여우니까 그냥 응원하자 💚",when:"21:40"},
+       {who:"익명",writer:true,text:"사진은 없음. 눈으로만 봄. 핫게 갈 줄 몰랐음…",when:"22:02"}
+     ]},
+    {hot:true,when:"12/16 18:32",likes:154,scraps:51,cmtCount:3,
+     title:"도서관에서 이어폰 나눠 끼고 자는 커플(?) 목격함",
+     body:"중앙도서관 3층 창가 자리. 후드남이 먼저 잠들었고, 캡모자남이 자기 후드 벗어서 덮어줌.\n그리고 본인도 옆에서 잠듦. 이어폰은 한쪽씩 나눠 낀 채로.\n시험기간에 이러기 있냐고… 부럽다.",
+     cmts:[
+       {who:"익명1",text:"후드 덮어주는 거에서 이미 끝남",when:"18:41"},
+       {who:"익명2",text:"그 자리 맨날 그 둘이 앉음. 지정석인 듯",when:"18:55"},
+       {who:"익명3",text:"공부하러 갔다가 로맨스 보고 옴",when:"19:07"}
+     ]},
+    {hot:true,when:"12/15 23:47",likes:132,scraps:44,cmtCount:3,
+     title:"2월 14일 생일인 애한테 후드남이 뭐 준비하는지 아는 사람",
+     body:"후드남이 요즘 쉬는 시간마다 뭔가 적고 있음. 생일 선물 리스트인 것 같은데 보여달라니까 절대 안 보여줌.\n캡모자남 생일이 2월 14일이라던데, 발렌타인데이랑 겹치는 거 실화?\n스포 아는 사람 제보 좀.",
+     cmts:[
+       {who:"익명1",text:"생일이 발렌타인데이면 초콜릿은 기본값 아님?",when:"23:52"},
+       {who:"익명2",text:"후드남 메모장에 하트 그려진 거 봄. 이상 제보 끝",when:"00:03"},
+       {who:"익명3",text:"스포하면 안 됨. 둘의 서프라이즈 지켜주자",when:"00:15"}
+     ]},
+    {when:"12/16 20:15",likes:47,scraps:6,cmtCount:2,
+     title:"사진학 개론 조별과제 후드남이랑 같은 조 된 사람 부럽다",
+     body:"후드남 사진 진짜 잘 찍음. 근데 정작 본인 사진은 맨날 캡모자남이 찍어주는 듯?\n과제 사진 구도가 남다름.",
+     cmts:[
+       {who:"익명1",text:"캡모자남이 찍은 후드남 사진은 애정이 보임",when:"20:22"},
+       {who:"익명2",text:"같은 조인데 둘이 알아서 다 해옴. 편함",when:"20:31"}
+     ]},
+    {when:"12/16 17:40",likes:23,scraps:2,cmtCount:2,
+     title:"일본어 회화 과제 같이 할 사람 구함",
+     body:"회화 과제 파트너 구해요. 후드남한테 물어봤더니 이미 캡모자남이랑 하기로 했다고 함.\n남은 사람 손 들어주세요 ㅠㅠ",
+     cmts:[
+       {who:"익명1",text:"그 둘은 모든 과제를 같이 함. 포기해",when:"17:48"},
+       {who:"익명2",text:"저요! 쪽지 보냈어요",when:"17:59"}
+     ]},
+    {when:"12/16 12:08",likes:61,scraps:9,cmtCount:2,
+     title:"오늘 학식 새우튀김 나온 거 실화냐",
+     body:"학식 메뉴에 새우튀김 떴음. 줄 길어지기 전에 가세요.\n후드남이 새우 두 접시 받아서 캡모자남한테 하나 줌. 본인 거는 까서 줌. 이상 목격담 끝.",
+     cmts:[
+       {who:"익명1",text:"새우 까주는 거 또 목격됨 ㅋㅋㅋ",when:"12:15"},
+       {who:"익명2",text:"정보 감사. 지금 달려감",when:"12:19"}
+     ]},
+    {when:"12/16 09:12",likes:31,scraps:4,cmtCount:2,
+     title:"중앙도서관 3층 에어팟 한쪽 잃어버린 사람",
+     body:"창가 자리에서 에어팟 오른쪽 한쪽 주웠어요. 케이스는 없음.\n도서관 분실물함에 맡겨둘게요. 주인 찾아가세요.",
+     cmts:[
+       {who:"익명1",text:"천사다… 주인 꼭 찾아가길",when:"09:20"},
+       {who:"익명2",text:"그 자리 후드남 지정석 아니냐 ㅋㅋ",when:"09:31"}
+     ]},
+    {when:"12/15 19:44",likes:44,scraps:21,cmtCount:2,
+     title:"내년 1학기 교양 추천 좀 해주세요",
+     body:"실음과인데 교양 하나 더 들어야 해요. 과제 적고 학점 잘 주는 거 아는 사람?\n사진학 개론은 이미 들었어요.",
+     cmts:[
+       {who:"익명1",text:"반려동물과 인간 강추. 후드남이랑 캡모자남도 들음",when:"19:52"},
+       {who:"익명2",text:"일본어 회화도 괜찮음. 조별과제만 조심",when:"20:03"}
+     ]},
+    {when:"12/15 15:26",likes:18,scraps:1,cmtCount:1,
+     title:"동아리방 예약 꿀팁 공유함",
+     body:"월수 10시 동아리방은 후드남이랑 캡모자남이 항상 먼저 잡음. 예약은 전날 밤 12시에 열리니까 알람 맞춰두세요.",
+     cmts:[
+       {who:"익명1",text:"꿀팁 감사합니다",when:"15:40"}
+     ]}
+  ];
+  var etaCur=null;
+  function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;")}
+  function postHtml(p,i,rank){
+    var main='<div class="p-top"><span class="p-ava">👤</span><span class="p-anon">익명</span>'
+      +(p.hot?'<span class="hot-badge">HOT</span>':"")
+      +'<span class="p-when">'+p.when+"</span></div>"
+      +"<h3>"+esc(p.title)+"</h3><p>"+esc(p.body)+"</p>"
+      +'<div class="p-meta"><span class="like">👍 공감 '+p.likes+'</span><span class="cmt">💬 댓글 '+p.cmtCount+'</span><span class="scrap">⭐ 스크랩 '+p.scraps+"</span></div>";
+    if(rank)return '<button class="post hot-post" data-eta-post="'+i+'"><span class="p-rank">'+rank+'</span><span class="p-main">'+main+"</span></button>";
+    return '<button class="post" data-eta-post="'+i+'">'+main+"</button>";
+  }
+  function renderEta(){
+    $("#eta-board").innerHTML=ETA_POSTS.map(function(p,i){return postHtml(p,i,0)}).join("");
+    var hot=ETA_POSTS.map(function(p,i){return {p:p,i:i}}).filter(function(x){return x.p.hot})
+      .sort(function(a,b){return b.p.likes-a.p.likes});
+    $("#eta-hot").innerHTML=hot.map(function(x,r){return postHtml(x.p,x.i,r+1)}).join("");
+    $$("[data-eta-post]").forEach(function(b){
+      b.addEventListener("click",function(){openEtaPost(parseInt(b.getAttribute("data-eta-post"),10))});
+    });
+  }
+  function openEtaPost(i,keepScroll){
+    etaCur=i;
+    var p=ETA_POSTS[i];
+    $("#eta-detail-board").textContent=p.hot?"🔥 HOT 게시판":"자유게시판";
+    var html='<div class="p-top" style="display:flex;align-items:center;gap:7px"><span class="p-ava" style="width:32px;height:32px;border-radius:11px;background:#e9e9ec;color:#9aa0a6;display:flex;align-items:center;justify-content:center">👤</span>'
+      +'<span style="font-size:13px;font-weight:800;color:#555">익명</span>'
+      +(p.hot?'<span class="hot-badge">HOT</span>':"")
+      +'<span style="font-size:11px;color:#b3b8bd;margin-left:auto">'+p.when+"</span></div>"
+      +"<h3>"+esc(p.title)+"</h3>"
+      +'<div class="eta-d-body">'+esc(p.body)+"</div>"
+      +'<div class="eta-actions">'
+      +'<button id="eta-like" class="'+(p.liked?"liked":"")+'">👍 공감 '+p.likes+"</button>"
+      +'<button id="eta-scrap" class="'+(p.scrapped?"scrapped":"")+'">⭐ 스크랩 '+p.scraps+"</button>"
+      +"</div>"
+      +'<div style="font-size:13px;font-weight:900;margin:14px 0 2px">댓글 '+p.cmtCount+"</div>"
+      +p.cmts.map(function(c){
+        return '<div class="cmt-row"><span class="p-ava">👤</span><div class="c-mid">'
+          +'<div class="c-who">'+esc(c.who)+(c.writer?' <span class="writer">(글쓴이)</span>':"")+"</div>"
+          +'<div class="c-text">'+esc(c.text)+"</div>"
+          +'<div class="c-when">'+c.when+"</div></div></div>";
+      }).join("");
+    var prevScroll=$("#eta-detail-scroll").scrollTop;
+    $("#eta-detail-scroll").innerHTML=html;
+    $("#eta-detail-scroll").scrollTop=keepScroll?prevScroll:0;
+    $("#eta-detail").classList.add("open");
+    $("#eta-like").addEventListener("click",function(e){
+      p.liked=!p.liked;p.likes+=p.liked?1:-1;
+      if(p.liked){
+        hearts(e.clientX,e.clientY);
+        if(p.hot)toast("핫게 유지 중 🔥 낭쮼 목격담은 계속된다");
+      }
+      renderEta();openEtaPost(i,true);
+    });
+    $("#eta-scrap").addEventListener("click",function(){
+      p.scrapped=!p.scrapped;p.scraps+=p.scrapped?1:-1;
+      if(p.scrapped)toast("스크랩했어요 ⭐ 나중에 또 봐야지");
+      renderEta();openEtaPost(i,true);
+    });
+  }
+  renderEta();
+  $("#eta-detail-back").addEventListener("click",function(){$("#eta-detail").classList.remove("open")});
+  $("#eta-cmt-form").addEventListener("submit",function(e){
+    e.preventDefault();
+    if(etaCur===null)return;
+    var v=$("#eta-cmt-text").value.trim();
+    if(!v){toast("댓글을 적어주세요 💬");return}
+    var p=ETA_POSTS[etaCur];
+    p.cmts.push({who:"익명"+(p.cmts.length+1),text:v,when:"지금"});
+    p.cmtCount++;
+    $("#eta-cmt-text").value="";
+    renderEta();openEtaPost(etaCur);
+    var sc=$("#eta-detail-scroll");sc.scrollTop=sc.scrollHeight;
+    toast("익명으로 댓글을 달았어요 🤫");
+  });
+  /* tabs */
+  $$("#eta-tabs button").forEach(function(b){
+    b.addEventListener("click",function(){
+      $$("#eta-tabs button").forEach(function(x){x.classList.remove("on")});
+      b.classList.add("on");
+      ["tt","board","hot"].forEach(function(k){
+        $("#eta-pane-"+k).classList.toggle("on",k===b.getAttribute("data-eta"));
+      });
+    });
+  });
+  /* write */
+  $("#eta-write-open").addEventListener("click",function(){$("#eta-write-sheet").classList.add("open")});
+  $("#eta-write-cancel").addEventListener("click",function(){$("#eta-write-sheet").classList.remove("open")});
+  $("#eta-write-sheet").addEventListener("click",function(e){
+    if(e.target===this)this.classList.remove("open");
+  });
+  $("#eta-write-form").addEventListener("submit",function(e){
+    e.preventDefault();
+    var title=$("#eta-write-title").value.trim();
+    var body=$("#eta-write-body").value.trim();
+    if(!title){toast("제목을 적어주세요 ✏️");return}
+    ETA_POSTS.unshift({when:"지금",likes:0,scraps:0,cmtCount:0,title:title,body:body||title,cmts:[]});
+    $("#eta-write-title").value="";$("#eta-write-body").value="";
+    $("#eta-write-sheet").classList.remove("open");
+    renderEta();
+    if(/건호|주훈|후드남|캡모자남/.test(title+body))toast("…그 글, 핫게 갈 것 같은데요? 🔥");
+    else toast("익명으로 글을 올렸어요 🤫");
+  });
+})();
+
+/* ================= guestbook ================= */
+var guestSec=document.createElement("section");
+guestSec.className="appview";guestSec.id="app-guest";guestSec.style.background="#fdf6ec";
+guestSec.innerHTML='<div class="app-head"><button class="back-btn" data-guest-close aria-label="홈으로" style="color:#c46a1b"><svg width="13" height="22" viewBox="0 0 13 22" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M11 2 2 11l9 9"/></svg></button><h2>방명록 💌</h2></div>'
+  +'<div class="app-scroll" style="padding:0 16px">'
+  +'<p style="font-size:12.5px;color:#9a7b4f;line-height:1.7;margin:2px 2px 14px">낭쮼 휴대폰을 엿본 소감을 남겨주세요 💚<br>개인정보는 수집하지 않아요. 쓴 글은 이 화면에서만 보여요.</p>'
+  +'<form id="guest-form" style="background:#fff;border-radius:19px;padding:15px 16px;box-shadow:0 2px 10px rgba(160,120,60,.08);margin-bottom:16px">'
+  +'<input id="guest-name" type="text" placeholder="닉네임 (예: 코어)" maxlength="16" autocomplete="off" style="width:100%;border:0;background:#faf3e7;border-radius:12px;padding:12px 14px;font-family:inherit;font-size:14px;outline:none;min-height:46px;margin-bottom:9px">'
+  +'<textarea id="guest-text" placeholder="소감을 적어주세요… 낭쮼 최고 💚" maxlength="160" rows="3" style="width:100%;border:0;background:#faf3e7;border-radius:12px;padding:12px 14px;font-family:inherit;font-size:14px;outline:none;resize:none"></textarea>'
+  +'<button type="submit" style="width:100%;margin-top:10px;background:#2f7d43;color:#fff;font-weight:900;font-size:15px;border-radius:14px;padding:14px;min-height:50px">방명록에 남기기 💌</button></form>'
+  +'<div id="guest-list"></div></div>';
+$("#screen").insertBefore(guestSec,$("#lightbox"));
+var GUESTS=[
+  {name:"코어 🐢",text:"암호가 건호 생일인 거에서 이미 졌어요… 낭쮼 최고 💚",when:"방금 전",likes:214},
+  {name:"낭쮼단",text:"성현한테 질투하는 건호 너무 귀여워서 전화까지 받았어요 ㅋㅋㅋ",when:"12분 전",likes:103},
+  {name:"거북이집사",text:"숨겨진 앨범 찾았다!! 다들 즐겨찾기 눌러보세요 🤫",when:"1시간 전",likes:87}
+];
+function renderGuests(){
+  $("#guest-list").innerHTML=GUESTS.map(function(g,i){
+    return '<div style="background:#fff;border-radius:17px;padding:14px 16px;margin-bottom:11px;box-shadow:0 2px 8px rgba(160,120,60,.06)">'
+      +'<div style="display:flex;align-items:center;gap:8px"><b style="font-size:14px;flex:1">'+g.name+'</b><span style="font-size:11px;color:#b3a284">'+g.when+'</span></div>'
+      +'<p style="margin:7px 0 9px;font-size:14px;line-height:1.65;color:#3d362b">'+g.text+'</p>'
+      +'<button data-guest-like="'+i+'" style="color:'+(g.liked?"#ff4d6d":"#b3a284")+';font-weight:800;font-size:13px;padding:8px 6px;min-height:38px">♥ '+g.likes+"</button></div>";
+  }).join("");
+  $$("[data-guest-like]").forEach(function(b){
+    b.addEventListener("click",function(e){
+      var g=GUESTS[parseInt(b.getAttribute("data-guest-like"),10)];
+      g.liked=!g.liked;g.likes+=g.liked?1:-1;
+      if(g.liked)hearts(e.clientX,e.clientY);
+      renderGuests();
+    });
+  });
+}
+renderGuests();
+guestSec.querySelector("[data-guest-close]").addEventListener("click",closeApps);
+guestSec.querySelector("#guest-form").addEventListener("submit",function(e){
+  e.preventDefault();
+  var name=guestSec.querySelector("#guest-name").value.trim()||"익명의 코어";
+  var text=guestSec.querySelector("#guest-text").value.trim();
+  if(!text){toast("소감을 적어주세요 💌");return}
+  GUESTS.unshift({name:name.replace(/</g,"&lt;"),text:text.replace(/</g,"&lt;"),when:"지금",likes:0});
+  guestSec.querySelector("#guest-text").value="";
+  renderGuests();heartsRain();
+  toast("방명록에 남겼어요 💚");
+});
+var guestBtn=appBtn({id:"guest",name:"방명록",cls:"ico-photo",icon:'<svg width="31" height="31" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="3" fill="#f6c945"/><path d="M8 8h8M8 12h8M8 16h5" stroke="#8a6d1f" stroke-width="2" stroke-linecap="round"/></svg>'});
+guestBtn.addEventListener("click",function(){$("#home-bar").classList.add("dark")});
+$("#apps").appendChild(guestBtn);
+
+/* spotify last-track easter egg */
+$("#track-list").addEventListener("click",function(e){
+  var t=e.target.closest(".track");
+  if(t&&t.getAttribute("data-i")==="7")toast("건호가 흥얼거린 노래… 제일 많이 들은 곡 🎧💚");
+});
+
+/* auto incoming call a while after first unlock */
+var autoCallArmed=false;
+setInterval(function(){
+  if(state==="home"&&!autoCallArmed){
+    autoCallArmed=true;
+    setTimeout(function(){
+      if(state!=="lock"&&!$("#call-screen").classList.contains("open")){
+        incomingKeonho(
+          ["형, 지금 뭐 해? 목소리 듣고 싶어서 전화했어","아까 성현이 스토리 봤지? …내 스토리도 봐줘. 하트 3개","이따 강의 끝나고 같이 밥 먹자. 내가 사줄게 💚","사랑해. 이따 봐 🐢"],
+          "형, 전화 안 받네… 이따 꼭 전화해줘. 사랑해 💚");
+      }
+    },45000);
+  }
+},2000);
+
+
+show("lock");
+})();
+</script>
+</body>
+</html>
