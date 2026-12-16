@@ -1,4 +1,126 @@
-b.addEventListener("click",function(){
+value.trim();if(!t)return;
+  $("#story-text").value="";
+  toast(STORIES[storyIdx].key==="keonho"?"건호한테 답장을 보냈어요 💚 DM 확인해 보세요":"답장을 보냈어요");
+  closeStory();
+});
+
+/* ================= follow / unfollow easter egg ================= */
+var sheet=document.createElement("div");
+sheet.id="follow-sheet";
+sheet.innerHTML='<div class="follow-box"><h3 id="follow-title">팔로잉</h3><div class="f-sub" id="follow-sub">4명 · 같은 대학 친구들</div>'
+  +'<div class="f-tabs"><button id="f-tab-followers">팔로워</button><button id="f-tab-following" class="on">팔로잉</button></div>'
+  +'<div id="follow-list"></div>'
+  +'<div style="text-align:center;padding:14px"><button id="follow-close" style="font-weight:800;color:#0095f6;padding:12px 26px;min-height:46px">닫기</button></div></div>';
+$("#screen").appendChild(sheet);
+var FOLLOWING=[
+  {key:"keonho",id:"keonho.zip",name:"건호❤️",img:IMG.keonho_5},
+  {key:"seonghyeon",id:"seonghyeon.zip",name:"성현",img:IMG.seonghyeon_1},
+  {key:"martin",id:"martin.zip",name:"마틴",img:IMG.martin_5},
+  {key:"james",id:"james.zip",name:"제임스 형",img:IMG.james_5}
+];
+var FOLLOWERS=[
+  {key:"keonho",id:"keonho.zip",name:"건호❤️",img:IMG.keonho_5,mutual:true},
+  {key:"seonghyeon",id:"seonghyeon.zip",name:"성현",img:IMG.seonghyeon_1,mutual:true},
+  {key:"martin",id:"martin.zip",name:"마틴",img:IMG.martin_5,mutual:true},
+  {key:"james",id:"james.zip",name:"제임스 형",img:IMG.james_5,mutual:true},
+  {key:"jimin",id:"jimin.zip",name:"지민 · 같은 반",txt:"지",color:"#5b8def"},
+  {key:"seoyeon",id:"seoyeon.zip",name:"서연 · 같은 조",txt:"서",color:"#e94f7a"},
+  {key:"minjun",id:"minjun.zip",name:"민준 · 같은 반",txt:"민",color:"#37b8a5"},
+  {key:"haeun",id:"haeun.zip",name:"하은 · 같은 조",txt:"하",color:"#f28c28"}
+];
+var followingState={},followBackState={},followMode="following";
+function renderFollowers(){
+  $("#follow-list").innerHTML=FOLLOWERS.map(function(f){
+    var back=f.mutual||followBackState[f.key];
+    var ava=f.img?'<img src="'+f.img+'" alt="'+f.name+'">'
+      :'<span class="f-ava-txt" style="background:'+f.color+'">'+f.txt+"</span>";
+    return '<div class="follow-row">'+ava+'<div class="f-mid"><div class="f-id">'+f.id+'</div><div class="f-name">'+f.name+'</div></div>'
+      +'<button class="f-btn'+(back?"":" unfollowed")+'" data-followback="'+f.key+'">'+(back?"팔로잉":"맞팔로우")+"</button></div>";
+  }).join("")+'<p style="text-align:center;font-size:12px;color:#9aa0a6;padding:12px 30px 2px">외 206명</p>';
+  $$("[data-followback]").forEach(function(b){
+    b.addEventListener("click",function(){
+      var key=b.getAttribute("data-followback");
+      var f=FOLLOWERS.filter(function(x){return x.key===key})[0];
+      if(f.mutual){toast("이미 서로 팔로우 중이에요 💚");return}
+      followBackState[key]=!followBackState[key];
+      renderFollowers();
+      toast(followBackState[key]?"맞팔로우했어요":"팔로우를 취소했어요");
+    });
+  });
+}
+function openFollowSheet(mode){
+  followMode=mode;
+  $("#follow-title").textContent=mode==="followers"?"팔로워":"팔로잉";
+  $("#follow-sub").textContent=mode==="followers"?"214명":"4명 · 같은 대학 친구들";
+  $("#f-tab-followers").classList.toggle("on",mode==="followers");
+  $("#f-tab-following").classList.toggle("on",mode==="following");
+  if(mode==="followers")renderFollowers();else renderFollowing();
+  sheet.classList.add("open");
+}
+function renderFollowing(){
+  $("#follow-list").innerHTML=FOLLOWING.map(function(f){
+    var off=followingState[f.key];
+    return '<div class="follow-row"><img src="'+f.img+'" alt="'+f.name+'"><div class="f-mid"><div class="f-id">'+f.id+'</div><div class="f-name">'+f.name+'</div></div>'
+      +'<button class="f-btn'+(off?" unfollowed":"")+'" data-follow="'+f.key+'">'+(off?"팔로우":"팔로잉")+"</button></div>";
+  }).join("");
+  $$("[data-follow]").forEach(function(b){
+    b.addEventListener("click",function(){
+      var key=b.getAttribute("data-follow");
+      var wasOff=followingState[key];
+      followingState[key]=!wasOff;
+      renderFollowing();
+      if(key==="keonho"&&!wasOff){
+        sheet.classList.remove("open");
+        toast("건호 팔로우를 취소했어요…");
+        setTimeout(function(){
+          incomingKeonho(
+            ["형 왜 언팔했어 ㅠㅠ","인스타 새로고침하다가 봤어. 심장 떨어지는 줄 알았잖아","장난이지? 다시 팔로우해줘. 지금 바로 💚","…사랑해. 그러니까 언팔은 금지야"],
+            "형 왜 언팔했어 ㅠㅠ 전화도 안 받고… 다시 팔로우해줘. 사랑해 💚");
+        },1500);
+      }else if(key==="keonho"&&wasOff){
+        toast("건호를 다시 팔로우했어요 💚");
+        heartsRain();
+      }else{
+        toast(wasOff?"다시 팔로우했어요":"팔로우를 취소했어요");
+      }
+    });
+  });
+}
+renderFollowing();
+$("#f-tab-followers").addEventListener("click",function(){openFollowSheet("followers")});
+$("#f-tab-following").addEventListener("click",function(){openFollowSheet("following")});
+$("#follow-close").addEventListener("click",function(){sheet.classList.remove("open")});
+sheet.addEventListener("click",function(e){if(e.target===sheet)sheet.classList.remove("open")});
+var statEls=$$(".ig-stats div");
+if(statEls[1]){
+  statEls[1].style.cursor="pointer";
+  statEls[1].addEventListener("click",function(){openFollowSheet("followers")});
+}
+if(statEls[2]){
+  statEls[2].style.cursor="pointer";
+  statEls[2].addEventListener("click",function(){openFollowSheet("following")});
+}
+/* 팔로워·팔로잉 숫자를 누르면 목록이 열려요 */
+
+/* ================= safari ================= */
+var SF_HISTORY=[
+  {q:"남자친구 생일 선물 추천",sub:"오늘 오후 6:02 · 검색",ico:"🎁",bg:"#fff3e0",toast:"선물 후보는 메모 앱에 정리해뒀어요 🎂"},
+  {q:"남자친구랑 데이트 코스 서울",sub:"오늘 오후 5:47 · 검색",ico:"💚",bg:"#e8f5e9",toast:"데이트 코스 후보 저장해뒀어요 💚"},
+  {q:"거북이 케이크 주문제작 예약",sub:"오늘 오후 5:30 · 방문",ico:"🐢",bg:"#e8f5e9",toast:"2월 14일 예약 페이지예요 🎂"},
+  {q:"남자친구 질투할 때 달래는 법",sub:"어제 오후 11:58 · 검색",ico:"🙈",bg:"#fdeef1",toast:"답: 전화 받아주기 + 사랑해 말하기 💚"},
+  {q:"남자친구랑 카페 데이트 맛집",sub:"어제 오후 11:55 · 검색",ico:"☕",bg:"#efebe9",toast:"카페 후보 3곳 저장해뒀어요 ☕"},
+  {q:"커플 후드 새 색깔 추천",sub:"어제 오후 9:12 · 검색",ico:"👕",bg:"#e3f2fd",toast:"남자친구랑 커플 후드 쇼핑 중"},
+  {q:"데이트할 때 듣는 플레이리스트 추천",sub:"그저께 · 검색",ico:"🎵",bg:"#f3e5f5",toast:"플레이리스트에 곡 추가했어요 🎤"},
+  {q:"2월 14일 날씨 서울",sub:"그저께 · 검색",ico:"☀️",bg:"#fff8e1",toast:"남자친구 생일 날씨 미리 확인 중"}
+];
+function renderSfHistory(){
+  $("#sf-history").innerHTML='<div class="kakao-sub" style="color:#8a8f94">최근 검색 기록</div>'
+    +SF_HISTORY.map(function(h,i){
+      return '<button class="sf-row" data-sf-row="'+i+'"><span class="s-ico2" style="background:'+h.bg+'">'+h.ico+'</span><span class="s-mid"><span class="s-q" style="display:block">'+h.q+'</span><span class="s-sub">'+h.sub+"</span></span></button>";
+    }).join("")
+    +'<p style="text-align:center;font-size:12px;color:#9aa0a6;padding:16px 30px">검색 기록은 지우지 않았어요. 남자친구가 봐도 되는 것만… 아마도 🙈</p>';
+  $$("[data-sf-row]").forEach(function(b){
+    b.addEventListener("click",function(){
       var h=SF_HISTORY[parseInt(b.getAttribute("data-sf-row"),10)];
       toast(h.toast);
       if(/남자친구|데이트/.test(h.q))heartsRain();
