@@ -1007,12 +1007,12 @@ var IG_USERS={
     photos:[IMG.juhoon_9,IMG.juhoon_7,IMG.juhoon_1,IMG.juhoon_8,IMG.juhoon_12,IMG.juhoon_camera]},
   "keonho.zip":{key:"keonho",name:"건호❤️",bio:"대학생 · 댄스 동아리 · 쿠키 아빠 🍪<br>형만 봐 💚",posts:9,followers:187,following:5,
     photos:[IMG.myboys_1,IMG.duo_new_1,IMG.keonho_studio,IMG.juhoon_camera,IMG.duo_new_8,IMG.keonho_banana,IMG.keonho_kakao,IMG.myboys_2,IMG.duo_new_4]},
-  "martin.zip":{key:"martin",name:"마틴",bio:"대학생 · 댄스 동아리<br>연습이 제일 좋아 🕺",posts:7,followers:156,following:6,
-    photos:[IMG.martin_5,IMG.dance_mj,IMG.martin_1,IMG.martin_2,IMG.duo_4,IMG.martin_3,IMG.martin_4]},
+  "martin.zip":{key:"martin",name:"마틴",bio:"대학생 · 댄스 동아리<br>연습이 제일 좋아 🕺",posts:9,followers:156,following:6,
+    photos:[IMG.martin_5,IMG.dance_mj,IMG.martin_1,IMG.martin_2,IMG.duo_4,IMG.martin_3,IMG.martin_4,IMG.member_9,IMG.member_10]},
   "seonghyeon.zip":{key:"seonghyeon",name:"성현",bio:"대학생<br>카페에서 과제 중 ☕",posts:5,followers:132,following:7,
     photos:[IMG.seonghyeon_1,IMG.seonghyeon_2,IMG.seonghyeon_3,IMG.seonghyeon_4,IMG.group_3]},
   "james.zip":{key:"james",name:"제임스 형",bio:"대학생 · 댄스 동아리<br>사진 찍어줄게 📸",posts:8,followers:203,following:6,
-    photos:[IMG.james_5,IMG.james_1,IMG.james_2,IMG.james_3,IMG.james_4,IMG.group_1]}
+    photos:[IMG.james_5,IMG.james_1,IMG.james_2,IMG.james_3,IMG.james_4,IMG.member_12,IMG.member_5,IMG.duo_1]}
 };
 function toggleFollow(key){
   if(typeof followingState==="undefined")return;
@@ -1080,7 +1080,8 @@ function openUserProfile(user){
     b.addEventListener("click",function(){
       var src=b.getAttribute("data-user-photo");
       var p=PHOTOS.filter(function(x){return x.src===src})[0]||{src:src,who:u.key,cap:"게시물"};
-      openIgPost(p,null);
+      /* a post opened from this profile is always this user's post */
+      openIgPost(p,null,user);
     });
   });
   $("#ig-user-profile").classList.add("open");
@@ -1193,10 +1194,59 @@ var IG_DETAIL={
   [IMG.keonho_rice]:{cap:"김치볶음밥 먹는 나 🍳 형이 찍어줌"},
   [IMG.keonho_banana]:{cap:"자고 있는 형한테 바나나 🍌 깨울까 말까"},
   [IMG.keonho_2]:{cap:"윙크 😉 형만 봐"},
-  [IMG.keonho_4]:{cap:"위에서 찍은 나 📸 형이 찍어줌"}
+  [IMG.keonho_4]:{cap:"위에서 찍은 나 📸 형이 찍어줌"},
+  /* james.zip posts: James's own photos, in James's own voice */
+  [IMG.james_5]:{user:"james.zip",cap:"뽑기 기계 앞에서 🎰 오늘의 사진 📸"},
+  [IMG.james_1]:{user:"james.zip",cap:"오늘도 엄지척 👍"},
+  [IMG.james_2]:{user:"james.zip",cap:"새 카메라 테스트 📸"},
+  [IMG.james_3]:{user:"james.zip",cap:"계단에서 브이 ✌️✌️"},
+  [IMG.james_4]:{user:"james.zip",cap:"엄지척 한 번 더 👍"},
+  [IMG.member_12]:{user:"james.zip",cap:"캡 모자 쓴 날 🧢"},
+  [IMG.member_5]:{user:"james.zip",cap:"재킷 입은 날 🧥"},
+  [IMG.member_8]:{user:"james.zip",cap:"노란 코트. 계단 난간 너머로 📸"},
+  [IMG.duo_1]:{user:"james.zip",cap:"주훈이랑 계단에서 📸 노란 코트"},
+  [IMG.group_1]:{user:"james.zip",cap:"다섯이 나란히 📸"},
+  /* martin.zip posts: Martin's own photos, in Martin's own voice */
+  [IMG.martin_5]:{user:"martin.zip",cap:"오늘의 코디 체크 🕺"},
+  [IMG.martin_1]:{user:"martin.zip",cap:"동아리 연습 끝나고 🕺"},
+  [IMG.martin_2]:{user:"martin.zip",cap:"셔츠에 넥타이. 오늘 코디 체크"},
+  [IMG.martin_3]:{user:"martin.zip",cap:"넥타이 풀리는 중 ㅋㅋ"},
+  [IMG.martin_4]:{user:"martin.zip",cap:"셔츠 입은 날 👔"},
+  [IMG.member_9]:{user:"martin.zip",cap:"계단에서 📸"},
+  [IMG.member_10]:{user:"martin.zip",cap:"벤치에서 쉬는 중 😎"},
+  [IMG.dance_mj]:{user:"martin.zip",cap:"주훈이랑 댄스 동아리 연습 중 🕺"},
+  [IMG.duo_4]:{user:"martin.zip",cap:"주훈이랑 동아리 끝나고 📸"},
+  [IMG.duo_2]:{user:"martin.zip",cap:"주훈이랑 호피 비니 ㅋㅋ"},
+  [IMG.duo_5]:{user:"martin.zip",cap:"주훈이랑 장난치는 중 ㅋㅋ"},
+  [IMG.duo_6]:{user:"martin.zip",cap:"주훈이랑 손 뻗어 찍기 ㅋㅋ"},
+  /* seonghyeon.zip posts */
+  [IMG.seonghyeon_1]:{user:"seonghyeon.zip",cap:"밤 산책 🌙"},
+  [IMG.seonghyeon_2]:{user:"seonghyeon.zip",cap:"밤 산책 풀샷 🌙"},
+  [IMG.seonghyeon_3]:{user:"seonghyeon.zip",cap:"위에서 찍어준 사진 ㅋㅋ"},
+  [IMG.seonghyeon_4]:{user:"seonghyeon.zip",cap:"밤 산책 중 🌙"},
+  [IMG.member_6]:{user:"seonghyeon.zip",cap:"카메라 가리키는 중 👉"},
+  [IMG.member_7]:{user:"seonghyeon.zip",cap:"볼 감싸고 앉은 사진 ㅋㅋ"},
+  [IMG.duo_3]:{user:"seonghyeon.zip",cap:"주훈이 형이랑 브이 셀카 ✌️"},
+  [IMG.group_3]:{user:"seonghyeon.zip",cap:"다 같이 셀카 📸"},
+  /* solo member photos that belong to Juhoon / Keonho */
+  [IMG.member_2]:{user:"juhoon.zip",cap:"브이 셀카 ✌️"},
+  [IMG.member_11]:{user:"juhoon.zip",cap:"옷 고르는 중. 이거 어때?"},
+  [IMG.member_4]:{user:"keonho.zip",cap:"사진 들고 셀카. 누구 사진이게? 📸 형 사진이야 💚"}
 };
-var IG_OWNERS={juhoon:"juhoon.zip",keonho:"keonho.zip"};
-var IG_GROUP_OWNERS=["martin.zip","seonghyeon.zip","james.zip"];
+var IG_OWNERS={juhoon:"juhoon.zip",keonho:"keonho.zip",martin:"martin.zip",james:"james.zip",seonghyeon:"seonghyeon.zip"};
+/* Who posted each photo, named photo by photo. Never rotate owners by
+   list position: that put James's photos under Martin's name (and back). */
+var IG_PHOTO_OWNERS={};
+[[IMG.james_1,IMG.james_2,IMG.james_3,IMG.james_4,IMG.james_5,IMG.member_5,IMG.member_8,IMG.member_12,IMG.duo_1,IMG.group_1,IMG.group_8,IMG.group_10,IMG.group_5,IMG.group_18],"james.zip",
+ [IMG.martin_1,IMG.martin_2,IMG.martin_3,IMG.martin_4,IMG.martin_5,IMG.member_9,IMG.member_10,IMG.dance_mj,IMG.duo_2,IMG.duo_4,IMG.duo_5,IMG.duo_6,IMG.group_7,IMG.group_12,IMG.group_17,IMG.group_9,IMG.group_16],"martin.zip",
+ [IMG.seonghyeon_1,IMG.seonghyeon_2,IMG.seonghyeon_3,IMG.seonghyeon_4,IMG.member_6,IMG.member_7,IMG.duo_3,IMG.group_3,IMG.group_14,IMG.group_4,IMG.group_11,IMG.group_15,IMG.trio_1],"seonghyeon.zip",
+ [IMG.member_2,IMG.member_11,IMG.cake_1,IMG.group_2,IMG.group_6,IMG.group_13],"juhoon.zip",
+ [IMG.member_4],"keonho.zip"].reduce(function(acc,item,i,arr){
+  if(i%2===0)acc.push([item,arr[i+1]]);
+  return acc;
+},[]).forEach(function(pair){
+  pair[0].forEach(function(src){IG_PHOTO_OWNERS[src]=pair[1]});
+});
 var IG_CMT_POOL=[
   [["keonho.zip","💚","3시간",6],["martin.zip","오 좋다","2시간",3],["seonghyeon.zip","ㅋㅋㅋ","1시간",2]],
   [["juhoon.zip","💚","어제",5],["james.zip","잘 나왔다 📸","어제",4],["martin.zip","다음엔 나도","어제",3]],
@@ -1207,31 +1257,56 @@ var IG_KEONHO_CMTS=[
   [["juhoon.zip","잘 나왔네 💚","어제",7],["james.zip","다음엔 나도 끼워줘 📸","어제",4],["keonho.zip","@james.zip 안 돼 형","어제",9]],
   [["martin.zip","형만 보네 ㅋㅋ","2일",6],["juhoon.zip","ㅋㅋㅋ","2일",5],["seonghyeon.zip","사진 분위기 좋다","1일",3]]
 ];
+/* comments for each member's own posts, from the others (never the owner) */
+var IG_OWNER_CMTS={
+  "james.zip":[
+    [["martin.zip","오 형, 잘 찍혔어요","4시간",5],["juhoon.zip","형, 제 사진도 찍어주세요 📸","3시간",4],["keonho.zip","형, 주훈이 형이랑 둘이 찍어주세요 💚","2시간",7]],
+    [["juhoon.zip","형 코디 좋다 📸","어제",5],["seonghyeon.zip","형 멋있어요","어제",3],["martin.zip","다음 촬영은 이걸로 해요 형","어제",4]],
+    [["keonho.zip","형 사진 실력 인정 📸","2일",6],["martin.zip","카메라 탐나요 형 ㅋㅋ","2일",3],["juhoon.zip","ㅋㅋㅋ 형 포즈 좋다","1일",4]]
+  ],
+  "martin.zip":[
+    [["juhoon.zip","연습 수고했어 🕺","3시간",5],["keonho.zip","형, 나도 연습 갈래요","2시간",3],["seonghyeon.zip","형, 내일 1교시 잊지 마세요","2시간",4]],
+    [["james.zip","마틴 코디 잘 나왔다 📸","어제",4],["juhoon.zip","오 좋다 ㅋㅋ","어제",5],["keonho.zip","형 멋있어요","어제",3]],
+    [["seonghyeon.zip","형 포즈 ㅋㅋㅋ","2일",4],["juhoon.zip","ㅋㅋㅋ 뭐해","2일",6],["james.zip","다음엔 내가 찍어줄게","1일",3]]
+  ],
+  "seonghyeon.zip":[
+    [["juhoon.zip","과제 끝나면 밥 먹자","3시간",4],["keonho.zip","성현아, 카페 어디야?","2시간",2],["martin.zip","나도 과제…","2시간",3]],
+    [["james.zip","사진 분위기 좋다 📸","어제",4],["juhoon.zip","ㅋㅋㅋ 좋다","어제",5],["keonho.zip","나도 데려가","어제",3]],
+    [["martin.zip","오 잘 나왔다","2일",3],["juhoon.zip","밤 산책 좋겠다 🌙","2일",4],["james.zip","다음엔 같이 가자","1일",2]]
+  ]
+};
 var IG_TIMES=["5시간 전","어제","2일 전","3일 전","4일 전","1주 전"];
 var igDetailCache={};
-function igDetailData(p){
-  if(igDetailCache[p.src])return igDetailCache[p.src];
+function igDetailData(p,owner){
   var idx=PHOTOS.indexOf(p);
+  var seed=idx>=0?idx:p.src.split("").reduce(function(a,c){return a+c.charCodeAt(0)},0);
   var d=IG_DETAIL[p.src]||{};
-  var user=d.user||IG_OWNERS[p.who]||IG_GROUP_OWNERS[Math.abs(idx)%IG_GROUP_OWNERS.length];
+  /* owner: the profile it was opened from wins, then the photo's own
+     named owner, then who is in it. No rotation, no guessing. */
+  var user=owner||d.user||IG_PHOTO_OWNERS[p.src]||IG_OWNERS[p.who]||"juhoon.zip";
+  var cacheKey=p.src+"|"+user;
+  if(igDetailCache[cacheKey])return igDetailCache[cacheKey];
+  var pool=user==="keonho.zip"?IG_KEONHO_CMTS:(IG_OWNER_CMTS[user]||IG_CMT_POOL);
   var obj={
     user:user,ava:IG_AVA[user],img:p.src,
-    cap:d.cap||p.cap,
-    likes:d.likes||(42+((idx*37)%89)),
-    time:d.time||IG_TIMES[Math.abs(idx)%IG_TIMES.length],
-    comments:(d.comments||(user==="keonho.zip"?IG_KEONHO_CMTS[Math.abs(idx)%IG_KEONHO_CMTS.length]:IG_CMT_POOL[Math.abs(idx)%IG_CMT_POOL.length])).slice(),
+    cap:(d.user&&d.user!==user)?p.cap:(d.cap||p.cap),
+    likes:d.likes||(42+((seed*37)%89)),
+    time:d.time||IG_TIMES[seed%IG_TIMES.length],
+    comments:(d.comments||pool[seed%pool.length]).filter(function(c){return c[0]!==user}).slice(),
     liked:false,saved:false
   };
   obj.cmt=obj.comments.length;
-  igDetailCache[p.src]=obj;
+  igDetailCache[cacheKey]=obj;
   return obj;
 }
-function openIgPost(p,group){
-  var d=igDetailData(p);
+function openIgPost(p,group,owner){
+  var d=igDetailData(p,owner);
   var imgs=(group&&group.length)?group:[p.src];
+  /* "more posts" is this same user's other posts, nobody else's */
   var more=d.user==="juhoon.zip"
     ? IG_GRID_POSTS.filter(function(g){return g[0]!==p.src}).map(function(g){return PHOTOS.filter(function(x){return x.src===g[0]})[0]}).filter(Boolean)
-    : PHOTOS.filter(function(x){return x.src!==p.src}).slice(0,6);
+    : (IG_USERS[d.user]?IG_USERS[d.user].photos:[]).filter(function(src){return src!==p.src})
+        .map(function(src){return PHOTOS.filter(function(x){return x.src===src})[0]||{src:src,cap:"게시물"}});
   $("#ig-detail-scroll").innerHTML=
     '<article class="ig-post"><div class="p-head"><button class="p-ava-ring" data-user="'+d.user+'" aria-label="'+d.user+' 프로필 보기"><img src="'+d.ava+'" alt="'+d.user+' 프로필"></button>'
     +'<span class="p-who"><button class="u-name" data-user="'+d.user+'">'+d.user+'</button></span><button class="p-more" id="ig-detail-more" aria-label="더 보기">···</button></div>'
@@ -1295,9 +1370,10 @@ function openIgPost(p,group){
   });
   $$("#ig-detail-scroll [data-ig-more]").forEach(function(b){
     b.addEventListener("click",function(){
-      var np=PHOTOS.filter(function(x){return x.src===b.getAttribute("data-ig-more")})[0];
-      var ng=IG_GRID_POSTS.filter(function(g){return g[0]===b.getAttribute("data-ig-more")})[0];
-      if(np)openIgPost(np,ng);
+      var src=b.getAttribute("data-ig-more");
+      var np=PHOTOS.filter(function(x){return x.src===src})[0]||{src:src,cap:"게시물"};
+      var ng=IG_GRID_POSTS.filter(function(g){return g[0]===src})[0];
+      openIgPost(np,ng,d.user);
     });
   });
   $("#ig-post-detail").classList.add("open");
@@ -1644,139 +1720,4 @@ DIAL_KEYS.forEach(function(k){
   b.innerHTML=k[0]+(k[1]?"<small>"+k[1]+"</small>":"");
   b.addEventListener("click",function(){
     dialBeep(k[0]);
-    if(/[0-9]/.test(k[0])&&dialNum.length<11)dialNum+=k[0];
-    renderDial();
-  });
-  $("#dial-pad").appendChild(b);
-});
-$("#dial-del").addEventListener("click",function(){
-  dialNum=dialNum.slice(0,-1);renderDial();
-});
-$("#dial-call").addEventListener("click",function(e){
-  if(!dialNum){toast("번호를 먼저 눌러보세요 📞");return}
-  if(dialNum!=="01002140103"){
-    var d=$("#dial-display");
-    d.classList.remove("shake");void d.offsetWidth;d.classList.add("shake");
-    toast(dialNum.length<11?"번호가 짧아요… 힌트를 봐보세요 🎂":"뚜… 뚜… 없는 번호예요 🙈");
-    return;
-  }
-  hearts(e.clientX,e.clientY);
-  dialKeonho();
-});
-renderDial();
-function dialKeonho(){
-  openCall("건호❤️",IMG.duo_new_1,"010-0214-0103 · 연결 중…",
-    ["형? 웬일이야, 형이 먼저 전화하다니 ㅎㅎ",
-     "보고 싶어서 전화했어? …나도 형 보고 싶었어 💚",
-     "사랑해, 형. 갑자기 말하고 싶어서… 아니, 맨날 말하고 싶어",
-     "이따 강의 끝나면 같이 밥 먹자. 내가 사줄게. 사랑해 💚"],"out",2100);
-  $("#call-end").onclick=function(){
-    $("#call-end").onclick=null;
-    var talked=callSec>0;
-    closeCall();
-    RECENT.unshift({name:"건호❤️",img:IMG.duo_new_1,
-      sub:talked?"발신 통화 · "+fmtSec(callSec)+" (형이 먼저 전화 💚)":"발신 통화 · 연결 전에 끊음",
-      time:"지금"});
-    renderRecent();
-    toast(talked?"통화 종료 💚 건호가 사랑한대요":"연결 전에 끊었어요 📞");
-  };
-}
-function addMissedAndVM(vmText){
-  RECENT.unshift({name:"건호❤️",img:IMG.duo_new_1,sub:"부재중 전화",time:"지금",missed:true});
-  VM.unshift({name:"건호❤️",img:IMG.duo_new_1,when:"지금 · 0:18",text:vmText});
-  renderRecent();renderVM();
-  vmUnread++;syncPhoneBadge();
-}
-/* ---------- iOS-style KakaoTalk banner ----------
-   Slides down from the top like a real notification, stays a few
-   seconds, can be swiped up to dismiss, and tapping it opens the
-   chat (via the passcode first if the phone got locked meanwhile).
-   A second message while it is up bumps it and stacks behind. */
-var bannerTimer=null,bannerCount=0,suppressBannerClick=false;
-function showKakaoBanner(text){
-  var b=$("#kakao-banner");
-  $("#kb-text").textContent=text;
-  $("#kb-when").textContent="지금";
-  var wasShown=b.classList.contains("show");
-  bannerCount=wasShown?bannerCount+1:1;
-  b.classList.toggle("stacked",bannerCount>1);
-  b.classList.add("show");
-  if(wasShown){
-    b.classList.remove("bump");void b.offsetWidth;b.classList.add("bump");
-  }
-  try{if(navigator.vibrate)navigator.vibrate(12)}catch(e){}
-  clearTimeout(bannerTimer);
-  bannerTimer=setTimeout(hideKakaoBanner,4600);
-}
-function hideKakaoBanner(){
-  clearTimeout(bannerTimer);
-  var b=$("#kakao-banner");
-  b.classList.remove("show","stacked","bump","dragging");
-  b.style.transform="";
-  bannerCount=0;
-}
-function openKakaoFromBanner(){
-  hideKakaoBanner();
-  if($("#call-screen").classList.contains("open"))return;
-  if(state==="lock"||state==="passcode"){
-    pendingApp="kakao";
-    if(state==="lock")show("passcode");
-    return;
-  }
-  openApp("kakao");
-  if(typeof openRoom==="function")openRoom("keonho");
-}
-(function(){
-  var b=$("#kakao-banner"),startY=null,dy=0;
-  b.addEventListener("pointerdown",function(e){
-    if(e.isPrimary===false||e.button>0)return;
-    startY=e.clientY;dy=0;
-    try{b.setPointerCapture(e.pointerId)}catch(err){}
-    b.classList.add("dragging");
-    clearTimeout(bannerTimer); /* hold it while a finger is on it */
-  });
-  b.addEventListener("pointermove",function(e){
-    if(startY===null)return;
-    dy=e.clientY-startY;
-    b.style.transform="translateY("+(dy<0?dy:dy*0.18)+"px)";
-  });
-  function endBanner(e,cancelled){
-    if(startY===null)return;
-    if(e)e.preventDefault(); /* no compatibility click falling through */
-    var moved=dy;startY=null;dy=0;
-    b.classList.remove("dragging");
-    suppressBannerClick=true;
-    setTimeout(function(){suppressBannerClick=false},400);
-    if(cancelled){b.style.transform="";bannerTimer=setTimeout(hideKakaoBanner,4600);return}
-    if(moved<-42){hideKakaoBanner();return}       /* swipe up to dismiss */
-    if(Math.abs(moved)<8){
-      /* tap opens the chat, once the banner has slid out of the way
-         so the tap cannot land on whatever is underneath it */
-      hideKakaoBanner();
-      setTimeout(openKakaoFromBanner,190);
-      return;
-    }
-    b.style.transform="";                          /* spring back */
-    bannerTimer=setTimeout(hideKakaoBanner,4600);
-  }
-  b.addEventListener("pointerup",function(e){endBanner(e,false)});
-  b.addEventListener("pointercancel",function(e){endBanner(e,true)});
-  b.addEventListener("click",function(){
-    if(suppressBannerClick){suppressBannerClick=false;return}
-    openKakaoFromBanner(); /* keyboard activation */
-  });
-  b.addEventListener("contextmenu",function(e){e.preventDefault()});
-})();
-
-/* 전화를 끊으면(거절/통화 중 종료) 건호 카톡이 바로 옴.
-   보고 있는 방이면 그 자리에 붙고, 아니면 미리보기·미읽음·배지가 같이 늘어남 */
-var hangupCount=0;
-/* 김유나 DM 요청 상태와, 건호 질투 카톡에 대한 답장 선택지 대기 여부 */
-var yunaState="request",jealousPending=false;
-function keonhoKakaoArrives(text){
-  var viewing=$("#chat-room").classList.contains("open")&&currentRoom==="keonho";
-  var html=roomMsgHTML("keonho",text,"지금");
-  if(currentRoom==="keonho"){
-    /* keep the thread in order: the 100-day exchange that normally
-       appears on first opening the room goes in before this message */
-    if(typeof keonhoE
+    if(/[0-9]/.test(k[0])&&

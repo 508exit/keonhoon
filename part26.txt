@@ -1,4 +1,139 @@
-xtraDone!=="undefined"&&!keonhoExtraDone&&keonhoCache===null){
+dialNum.length<11)dialNum+=k[0];
+    renderDial();
+  });
+  $("#dial-pad").appendChild(b);
+});
+$("#dial-del").addEventListener("click",function(){
+  dialNum=dialNum.slice(0,-1);renderDial();
+});
+$("#dial-call").addEventListener("click",function(e){
+  if(!dialNum){toast("번호를 먼저 눌러보세요 📞");return}
+  if(dialNum!=="01002140103"){
+    var d=$("#dial-display");
+    d.classList.remove("shake");void d.offsetWidth;d.classList.add("shake");
+    toast(dialNum.length<11?"번호가 짧아요… 힌트를 봐보세요 🎂":"뚜… 뚜… 없는 번호예요 🙈");
+    return;
+  }
+  hearts(e.clientX,e.clientY);
+  dialKeonho();
+});
+renderDial();
+function dialKeonho(){
+  openCall("건호❤️",IMG.duo_new_1,"010-0214-0103 · 연결 중…",
+    ["형? 웬일이야, 형이 먼저 전화하다니 ㅎㅎ",
+     "보고 싶어서 전화했어? …나도 형 보고 싶었어 💚",
+     "사랑해, 형. 갑자기 말하고 싶어서… 아니, 맨날 말하고 싶어",
+     "이따 강의 끝나면 같이 밥 먹자. 내가 사줄게. 사랑해 💚"],"out",2100);
+  $("#call-end").onclick=function(){
+    $("#call-end").onclick=null;
+    var talked=callSec>0;
+    closeCall();
+    RECENT.unshift({name:"건호❤️",img:IMG.duo_new_1,
+      sub:talked?"발신 통화 · "+fmtSec(callSec)+" (형이 먼저 전화 💚)":"발신 통화 · 연결 전에 끊음",
+      time:"지금"});
+    renderRecent();
+    toast(talked?"통화 종료 💚 건호가 사랑한대요":"연결 전에 끊었어요 📞");
+  };
+}
+function addMissedAndVM(vmText){
+  RECENT.unshift({name:"건호❤️",img:IMG.duo_new_1,sub:"부재중 전화",time:"지금",missed:true});
+  VM.unshift({name:"건호❤️",img:IMG.duo_new_1,when:"지금 · 0:18",text:vmText});
+  renderRecent();renderVM();
+  vmUnread++;syncPhoneBadge();
+}
+/* ---------- iOS-style KakaoTalk banner ----------
+   Slides down from the top like a real notification, stays a few
+   seconds, can be swiped up to dismiss, and tapping it opens the
+   chat (via the passcode first if the phone got locked meanwhile).
+   A second message while it is up bumps it and stacks behind. */
+var bannerTimer=null,bannerCount=0,suppressBannerClick=false;
+function showKakaoBanner(text){
+  var b=$("#kakao-banner");
+  $("#kb-text").textContent=text;
+  $("#kb-when").textContent="지금";
+  var wasShown=b.classList.contains("show");
+  bannerCount=wasShown?bannerCount+1:1;
+  b.classList.toggle("stacked",bannerCount>1);
+  b.classList.add("show");
+  if(wasShown){
+    b.classList.remove("bump");void b.offsetWidth;b.classList.add("bump");
+  }
+  try{if(navigator.vibrate)navigator.vibrate(12)}catch(e){}
+  clearTimeout(bannerTimer);
+  bannerTimer=setTimeout(hideKakaoBanner,4600);
+}
+function hideKakaoBanner(){
+  clearTimeout(bannerTimer);
+  var b=$("#kakao-banner");
+  b.classList.remove("show","stacked","bump","dragging");
+  b.style.transform="";
+  bannerCount=0;
+}
+function openKakaoFromBanner(){
+  hideKakaoBanner();
+  if($("#call-screen").classList.contains("open"))return;
+  if(state==="lock"||state==="passcode"){
+    pendingApp="kakao";
+    if(state==="lock")show("passcode");
+    return;
+  }
+  openApp("kakao");
+  if(typeof openRoom==="function")openRoom("keonho");
+}
+(function(){
+  var b=$("#kakao-banner"),startY=null,dy=0;
+  b.addEventListener("pointerdown",function(e){
+    if(e.isPrimary===false||e.button>0)return;
+    startY=e.clientY;dy=0;
+    try{b.setPointerCapture(e.pointerId)}catch(err){}
+    b.classList.add("dragging");
+    clearTimeout(bannerTimer); /* hold it while a finger is on it */
+  });
+  b.addEventListener("pointermove",function(e){
+    if(startY===null)return;
+    dy=e.clientY-startY;
+    b.style.transform="translateY("+(dy<0?dy:dy*0.18)+"px)";
+  });
+  function endBanner(e,cancelled){
+    if(startY===null)return;
+    if(e)e.preventDefault(); /* no compatibility click falling through */
+    var moved=dy;startY=null;dy=0;
+    b.classList.remove("dragging");
+    suppressBannerClick=true;
+    setTimeout(function(){suppressBannerClick=false},400);
+    if(cancelled){b.style.transform="";bannerTimer=setTimeout(hideKakaoBanner,4600);return}
+    if(moved<-42){hideKakaoBanner();return}       /* swipe up to dismiss */
+    if(Math.abs(moved)<8){
+      /* tap opens the chat, once the banner has slid out of the way
+         so the tap cannot land on whatever is underneath it */
+      hideKakaoBanner();
+      setTimeout(openKakaoFromBanner,190);
+      return;
+    }
+    b.style.transform="";                          /* spring back */
+    bannerTimer=setTimeout(hideKakaoBanner,4600);
+  }
+  b.addEventListener("pointerup",function(e){endBanner(e,false)});
+  b.addEventListener("pointercancel",function(e){endBanner(e,true)});
+  b.addEventListener("click",function(){
+    if(suppressBannerClick){suppressBannerClick=false;return}
+    openKakaoFromBanner(); /* keyboard activation */
+  });
+  b.addEventListener("contextmenu",function(e){e.preventDefault()});
+})();
+
+/* 전화를 끊으면(거절/통화 중 종료) 건호 카톡이 바로 옴.
+   보고 있는 방이면 그 자리에 붙고, 아니면 미리보기·미읽음·배지가 같이 늘어남 */
+var hangupCount=0;
+/* 김유나 DM 요청 상태와, 건호 질투 카톡에 대한 답장 선택지 대기 여부 */
+var yunaState="request",jealousPending=false;
+function keonhoKakaoArrives(text){
+  var viewing=$("#chat-room").classList.contains("open")&&currentRoom==="keonho";
+  var html=roomMsgHTML("keonho",text,"지금");
+  if(currentRoom==="keonho"){
+    /* keep the thread in order: the 100-day exchange that normally
+       appears on first opening the room goes in before this message */
+    if(typeof keonhoExtraDone!=="undefined"&&!keonhoExtraDone&&keonhoCache===null){
       keonhoExtraDone=true;
       $("#room-scroll").insertAdjacentHTML("beforeend",
         roomMsgHTML("me","건호야 우리 사귄 지 벌써 100일 넘었네","지금")
