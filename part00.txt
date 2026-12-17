@@ -1829,7 +1829,7 @@ button{touch-action:manipulation}
         <h2>캘린더</h2>
       </div>
       <div class="app-scroll">
-        <button class="anni-card" id="anni-card" aria-label="낭쮼 기념일"></button>
+        <button class="anni-card" id="anni-card" aria-label="우리 기념일"></button>
         <div style="display:flex;align-items:center;padding-right:14px">
           <div class="cal-month" id="cal-month" style="flex:1"></div>
           <button id="cal-prev" aria-label="이전 달" style="width:46px;height:46px;font-size:20px;color:#ff3b30;font-weight:900">‹</button>
@@ -2014,7 +2014,7 @@ button{touch-action:manipulation}
         <button class="back-btn" data-close aria-label="홈으로"><svg width="13" height="22" viewBox="0 0 13 22" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M11 2 2 11l9 9"/></svg></button>
         <div style="flex:1;min-width:0">
           <div class="eta-logo">에브리타임</div>
-          <div class="eta-uni">낭쮼대학교 · 실용음악과 26학번</div>
+          <div class="eta-uni">우리 학교 · 실용음악과 26학번</div>
         </div>
         <span style="font-size:12px;color:#9aa0a6;font-weight:800">익명 보장 🤫</span>
       </div>
