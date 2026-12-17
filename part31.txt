@@ -1157,6 +1157,7 @@ var IG_DETAIL={
   [IMG.juhoon_suit]:{cap:"밤 산책 🌙",likes:117,time:"3일 전",comments:[["keonho.zip","형 셔츠 입은 거 제일 좋아 💚","3일",13],["james.zip","분위기 좋다 📸","3일",5],["martin.zip","오 멋있다","2일",4]]},
   [IMG.juhoon_15]:{cap:"옷 고르는 중",likes:69,time:"1주 전",comments:[["keonho.zip","형 그 재킷 사줘? 💚","1주",8],["seonghyeon.zip","형 코디 천재","6일",4],["martin.zip","나도 옷 사러 갈래","6일",3]]},
   /* keonho.zip posts: captions in Keonho's own voice */
+  [IMG.duo_date_cafe]:{cap:"창가 소파에서 사진 고르는 중 📸 형이랑 카페 데이트 💚"},
   [IMG.dog_poster]:{cap:"쿠키랑 포스터 🍪 형, 배경화면 해줘 ㅎㅎ"},
   [IMG.keonho_drawing]:{cap:"형 그려봤어 🎨 닮았지?"},
   [IMG.home_wallpaper]:{cap:"놀이공원에서 형이랑 🎢"},
