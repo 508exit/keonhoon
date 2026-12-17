@@ -332,13 +332,16 @@ $("#relock").addEventListener("click",function(){closeApps();show("lock");toast(
 $$("[data-toast]").forEach(function(b){b.addEventListener("click",function(){toast(b.getAttribute("data-toast"))})});
 
 /* ---------- kakao ---------- */
+/* talk list, newest first (pinned 건호 on top): each preview is the
+   LAST message of its thread, with that message's time — like real
+   KakaoTalk, never the first/oldest message of the conversation */
 var CHATS=[
-  {name:"건호❤️",img:IMG.keonho_kakao_profile,prev:"쿠키랑 포스터 사진 보냈어. 배경화면 해줘 ㅎㅎ",time:"지금",unread:3,pin:true,main:true},
-  {name:"마틴",img:IMG.member_9,prev:"내일 1교시 늦지 마",time:"오후 6:12"},
-  {name:"제임스 형",img:IMG.james_3,prev:"사진 잘 나왔더라 📸",time:"오후 4:03"},
-  {name:"성현",img:IMG.seonghyeon_3,prev:"내일 같이 카페 갈래? ☕",time:"오후 5:32",unread:2},
-  {name:"우리 다섯",img:IMG.group_14,prev:"건호: 주훈이 형 밥 먹었대요",time:"오전 11:20",unread:5},
-  {name:"엄마",txt:"엄",color:"#e94f7a",prev:"밥 챙겨 먹고 다녀 💛",time:"어제"}
+  {name:"건호❤️",img:IMG.keonho_kakao_profile,prev:"형, 밥 먹었어? 안 먹었으면 내가 사줄게",time:"지금",unread:3,pin:true,main:true},
+  {name:"마틴",img:IMG.member_9,prev:"낭쮼 모르는 사람이 어딨어 ㅋㅋㅋ 보기 좋아, 걱정 마",time:"오후 6:13"},
+  {name:"성현",img:IMG.seonghyeon_3,prev:"설마… 어제도 너랑 뭐 했냐고 물어보더라 🙈",time:"오후 5:33",unread:2},
+  {name:"제임스 형",img:IMG.james_3,prev:"형 최고예요 💚",time:"오후 4:04"},
+  {name:"우리 다섯",img:IMG.group_14,prev:"건호: 주훈이 형 밥 먹었대요 (자랑)",time:"오전 11:20",unread:5},
+  {name:"엄마",txt:"엄",color:"#e94f7a",prev:"ㅎㅎ 전해줄게요",time:"어제"}
 ];
 CHATS.forEach(function(c){
   var b=document.createElement("button");b.className="chat-row";
@@ -353,6 +356,14 @@ CHATS.forEach(function(c){
   $("#chat-list").appendChild(b);
 });
 $("#room-back").addEventListener("click",function(){$("#chat-room").classList.remove("open")});
+/* keep a talk-list row showing the newest message as the thread grows */
+function updateChatRow(idx,text){
+  if(idx<0||!CHATS[idx])return;
+  CHATS[idx].prev=text;CHATS[idx].time="지금";
+  var row=$$("#chat-list .chat-row")[idx];if(!row)return;
+  var prev=row.querySelector(".c-prev");if(prev)prev.textContent=text;
+  var tm=row.querySelector(".c-time");if(tm)tm.textContent="지금";
+}
 
 /* kakao friends list (light peek) */
 var FRIENDS=[
@@ -477,7 +488,33 @@ function msgHTML(m){
     +'<span class="msg-time">'+(me&&!m.read?'<span class="msg-read">1</span><br>':"")+m.time+"</span></div>";
 }
 $("#room-scroll").innerHTML=MSGS.map(msgHTML).join("");
-function scrollRoom(){var r=$("#room-scroll");r.scrollTop=r.scrollHeight}
+/* Open (and stay) at the NEWEST message, like real KakaoTalk. A single
+   scrollTop set as the room slides in (.45s) can be undone by the
+   slide itself and by photos still loading and growing the thread,
+   which left the oldest messages on screen — so re-pin to the bottom
+   after the slide settles and as late photos land, unless the reader
+   has grabbed the thread to scroll back through history. */
+var roomScrollToken=0,roomUserScrolled=false;
+["touchstart","wheel","pointerdown"].forEach(function(ev){
+  $("#room-scroll").addEventListener(ev,function(){roomUserScrolled=true},{passive:true});
+});
+function scrollRoom(){
+  var r=$("#room-scroll");
+  var token=++roomScrollToken;roomUserScrolled=false;
+  var deadline=Date.now()+3000;
+  function toBottom(){
+    if(token===roomScrollToken&&!roomUserScrolled)r.scrollTop=r.scrollHeight;
+  }
+  toBottom();
+  requestAnimationFrame(toBottom);
+  setTimeout(toBottom,60);
+  setTimeout(toBottom,480);
+  r.querySelectorAll("img").forEach(function(im){
+    if(!im.complete)im.addEventListener("load",function(){
+      if(Date.now()<deadline)toBottom();
+    },{once:true});
+  });
+}
 document.addEventListener("click",function(e){if(e.target.closest&&e.target.closest("[data-voice]"))toast("🎧 \"형, 밥 꼭 먹어. 알겠지?\"")});
 
 var REPLIES=[
@@ -497,6 +534,7 @@ $("#room-form").addEventListener("submit",function(e){
   input.value="";
   var r=$("#room-scroll");
   r.insertAdjacentHTML("beforeend",msgHTML({who:"me",text:text.replace(/</g,"&lt;"),time:"지금"}));
+  updateChatRow(0,text);
   scrollRoom();
   setTimeout(function(){
     r.insertAdjacentHTML("beforeend",'<div class="msg-row" id="typing-row"><img class="msg-ava" src="'+IMG.keonho_kakao_profile+'" alt="건호"><div class="msg-col"><p class="msg-who">건호❤️</p><div class="bubble typing"><i></i><i></i><i></i></div></div></div>');
@@ -504,7 +542,9 @@ $("#room-form").addEventListener("submit",function(e){
   },650);
   setTimeout(function(){
     var t=$("#typing-row");if(t)t.remove();
-    r.insertAdjacentHTML("beforeend",msgHTML({who:"keonho",text:REPLIES[replyIdx%REPLIES.length],time:"지금"}));
+    var rep=REPLIES[replyIdx%REPLIES.length];
+    r.insertAdjacentHTML("beforeend",msgHTML({who:"keonho",text:rep,time:"지금"}));
+    updateChatRow(0,rep);
     replyIdx++;scrollRoom();
   },1900);
 });
@@ -1950,7 +1990,7 @@ var ROOMS={
     ["martin","주훈아 내일 1교시 늦지 마. 출석 체크한대","오후 6:10"],
     ["me","응! 건호도 깨워서 같이 갈게","오후 6:11"],
     ["martin","그래 ㅋㅋ 건호 깨우는 건 네 담당이지","오후 6:11"],
-    ["martin","그리고 둘이 너무 붙어 있지 마. 카메라 앞에서는 적당히 ㅎㅎ","오후 6:12"],
+    ["martin","그리고 둘이 너무 붙어 있지 마. 동아리 애들 앞에서는 적당히 ㅎㅎ","오후 6:12"],
     ["me","…티 많이 나? 🙈","오후 6:12"],
     ["martin","낭쮼 모르는 사람이 어딨어 ㅋㅋㅋ 보기 좋아, 걱정 마","오후 6:13"]
   ],replies:["좋아, 그렇게 해","강의실에서 보자","건호한테도 전해줘 ㅋㅋ"]},
@@ -2008,7 +2048,7 @@ function setRoomHeader(title,sub,img,txt,color){
   head.querySelector(".r-name").textContent=title;
   head.querySelector(".r-sub").textContent=sub;
 }
-var roomKeys=["keonho","martin","james","seonghyeon","group","mom"];
+var roomKeys=["keonho","martin","seonghyeon","james","group","mom"];
 var keonhoExtraDone=false,keonhoCache=null;
 function openRoom(key){
   var r=$("#room-scroll");
@@ -2031,6 +2071,7 @@ function openRoom(key){
         roomMsgHTML("me","건호야 우리 사귄 지 벌써 100일 넘었네","지금")
         +roomMsgHTML("keonho","그러니까 앞으로도 계속 내 옆에 있어줘 💚","지금")
         +roomMsgHTML("keonho","성현 옆 말고, 내 옆. 알겠지? 😤💚","지금"));
+      updateChatRow(0,"성현 옆 말고, 내 옆. 알겠지? 😤💚");
     }
   }else{
     var room=ROOMS[key];
@@ -2039,6 +2080,9 @@ function openRoom(key){
       +room.msgs.map(function(m){return roomMsgHTML(m[0],m[1],m[2])}).join("");
   }
   updateKakaoChips();
+  /* pin to the newest message before the slide-in starts, so the
+     room never flashes its oldest messages on the way in */
+  scrollRoom();
   $("#chat-room").classList.add("open");
   scrollRoom();
 }
@@ -2086,6 +2130,7 @@ function keonhoReplyLater(text,delay){
   setTimeout(function(){
     var t=$("#typing-row2");if(t)t.remove();
     r.insertAdjacentHTML("beforeend",roomMsgHTML("keonho",text,"지금"));
+    updateChatRow(0,text);
     scrollRoom();
   },(delay||600)+1200);
 }
@@ -2102,10 +2147,12 @@ document.addEventListener("submit",function(e){
   $("#room-text").value="";
   var r=$("#room-scroll");
   r.insertAdjacentHTML("beforeend",roomMsgHTML("me",text.replace(/</g,"&lt;"),"지금"));
+  updateChatRow(roomKeys.indexOf(currentRoom),text);
   scrollRoom();
   if(seongPlay){
     setTimeout(function(){
       r.insertAdjacentHTML("beforeend",roomMsgHTML("seonghyeon","좋아요, 형! 내일 봐요 ☕ (건호한테는 비밀 ㅋㅋ)","지금"));
+      updateChatRow(roomKeys.indexOf("seonghyeon"),"좋아요, 형! 내일 봐요 ☕ (건호한테는 비밀 ㅋㅋ)");
       scrollRoom();
     },900);
     setTimeout(function(){
@@ -2163,8 +2210,11 @@ document.addEventListener("submit",function(e){
     var rep=room.replies[idx%room.replies.length];
     var who=currentRoom==="group"?(rep.split(":")[0]):currentRoom;
     var body=currentRoom==="group"?rep.split(":").slice(1).join(":").trim():rep;
+    var sentRoom=currentRoom;
     setTimeout(function(){
       r.insertAdjacentHTML("beforeend",roomMsgHTML(who,body,"지금"));
+      updateChatRow(roomKeys.indexOf(sentRoom),
+        sentRoom==="group"?((PEOPLE[who]?PEOPLE[who].name.replace("❤️",""):"")+": "+body):body);
       scrollRoom();
     },1100);
   }
