@@ -1,3 +1,31 @@
+일",8],["martin.zip","둘 다 체크 재킷이네 ㅋㅋ","2일",4],["james.zip","다음엔 내가 찍어줄게 📸","2일",3]]},
+  {user:"james.zip",ava:IMG.james_5,sub:"",img:IMG.james_2,likes:66,cap:"새 카메라 테스트 📸",cmt:4,time:"4일 전",
+   comments:[["martin.zip","오 형, 잘 찍혔어요","4일",5],["juhoon.zip","형, 제 사진도 찍어주세요 📸","4일",4],["keonho.zip","형, 주훈이 형이랑 둘이 찍어주세요 💚","3일",7],["seonghyeon.zip","너네 전용 사진사네 ㅋㅋ","3일",6]]}
+];
+function fmtNum(n){return n.toString().replace(/\B(?=(\d{3})+(?!\d))/g,",")}
+$("#ig-posts").innerHTML=POSTS.map(function(p,i){
+  return '<article class="ig-post"><div class="p-head"><button class="p-ava-ring" data-user="'+p.user+'" aria-label="'+p.user+' 프로필 보기"><img src="'+p.ava+'" alt="'+p.user+' 프로필"></button>'
+    +'<span class="p-who"><button class="u-name" data-user="'+p.user+'">'+p.user+"</button><span>"+p.sub+'</span></span><button class="p-more" data-postmore aria-label="더 보기">···</button></div>'
+    +'<div class="p-media">'
+    +(p.imgs?'<div class="p-carousel" data-carousel="'+i+'">'+p.imgs.map(function(src){return '<img src="'+src+'" alt="게시물 사진" data-postimg="'+i+'">'}).join("")+"</div>"
+      :'<img src="'+p.img+'" alt="게시물 사진" data-postimg="'+i+'">')
+    +(p.multi?'<span class="p-count" data-pcount="'+i+'">1/'+p.multi+'</span><span class="p-dots" data-pdots="'+i+'">'+Array(p.multi).fill(0).map(function(_,d){return '<i class="'+(d===0?"on":"")+'"></i>'}).join("")+"</span>":"")
+    +'<span class="p-bigheart" data-bigheart="'+i+'"><svg width="92" height="92" viewBox="0 0 24 24" fill="currentColor"><path d="M12 20.7C6.4 16.9 3 13.6 3 9.9 3 7.2 5 5 7.6 5c1.7 0 3.4 1 4.4 2.6C13 6 14.7 5 16.4 5 19 5 21 7.2 21 9.9c0 3.7-3.4 7-9 10.8z"/></svg></span></div>'
+    +'<div class="ig-actions"><button data-like-post="'+i+'" aria-label="좋아요">'+IG_HEART+"</button>"
+    +'<button data-comment="'+i+'" aria-label="댓글">'+IG_COMMENT+"</button>"
+    +'<button data-share-post aria-label="공유">'+IG_SHARE+'</button><span class="sp"></span>'
+    +'<button data-save-post aria-label="저장">'+IG_SAVE+"</button></div>"
+    +'<div class="ig-likes" data-likes="'+i+'">좋아요 '+fmtNum(p.likes)+"개</div>"
+    +'<div class="ig-cap"><button class="u-name" data-user="'+p.user+'">'+p.user+"</button> "+p.cap+"</div>"
+    +'<button class="ig-viewc" data-comment="'+i+'" data-viewc="'+i+'">댓글 '+p.cmt+"개 모두 보기</button>"
+    +'<button class="ig-addc" data-comment="'+i+'"><img src="'+IMG.juhoon_9+'" alt="내 프로필">댓글 달기…</button>'
+    +'<div class="ig-time">'+p.time+"</div></article>";
+}).join("");
+$$("[data-carousel]").forEach(function(car){
+  car.addEventListener("scroll",function(){
+    var i=car.getAttribute("data-carousel"),n=POSTS[i].imgs.length;
+    var idx=Math.max(0,Math.min(n-1,Math.round(car.scrollLeft/car.clientWidth)));
+    $("[data-pcount=\""+i+"\"]").textContent=(idx+1)+"/"+n;
     $$("[data-pdots=\""+i+"\"] i").forEach(function(dot,di){dot.classList.toggle("on",di===idx)});
   });
 });
@@ -623,7 +651,7 @@ CONTACTS.forEach(function(c){
 
 /* ================= call system ================= */
 var callLines=[],callIdx=0,callSec=0,callInt=null,callMode="in",callRingTimer=null;
-var callTypeInt=null,callFullText="",callDone=false;
+var callTypeInt=null,callFullText="",callDone=false,callCurIdx=0,callHeardLast=false,callCurFinal=false;
 function callTyping(){return !!callTypeInt}
 function stopCallTyping(){
   if(callTypeInt){clearInterval(callTypeInt);callTypeInt=null}
@@ -636,32 +664,39 @@ function renderCallDots(cur){
   d.innerHTML=html;
 }
 /* セリフを「声」みたいに一文字ずつ流す。流れてる途中のタップで全文表示 */
-function showCallLine(text,idx){
+function showCallLine(text,idx,isFinal){
   stopCallTyping();
   callFullText=text;
+  callCurIdx=idx;
+  /* callHeardLast は、最後の「이따 봐」セリフ自体を表示し終えた時だけ立てる。
+     台本の最終行（idx が最後）を表示し終えても、まだ立てない */
+  callCurFinal=!!isFinal;
   renderCallDots(idx);
   var el=$("#call-script-text");
   var reduce=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if(reduce){el.textContent=text;return}
+  if(reduce){el.textContent=text;if(callCurFinal)callHeardLast=true;return}
   var chars=Array.from(text),n=0;
   el.textContent="";
   $("#call-wave").classList.remove("idle");
   callTypeInt=setInterval(function(){
     n++;
     el.textContent=chars.slice(0,n).join("");
-    if(n>=chars.length)stopCallTyping();
+    if(n>=chars.length){stopCallTyping();if(callCurFinal)callHeardLast=true}
   },42);
 }
 function nextCallLine(){
   var sc=$("#call-script");
   if(!sc||sc.style.display==="none")return;
-  if(callTyping()){stopCallTyping();$("#call-script-text").textContent=callFullText;return}
+  if(callTyping()){
+    stopCallTyping();$("#call-script-text").textContent=callFullText;
+    if(callCurFinal)callHeardLast=true;
+    return;
+  }
   if(callIdx<callLines.length){
     showCallLine(callLines[callIdx],callIdx);callIdx++;
   }else if(!callDone){
     callDone=true;
-    showCallLine("…그럼 이따 봐. 사랑해 💚",callLines.length-1);
-    $("#call-tap-hint").textContent="💚 종료를 누르면 통화가 끝나요";
+    showCallLine("…그럼 이따 봐. 사랑해 💚",callLines.length-1,true);
   }
 }
 function fmtSec(s){return Math.floor(s/60)+":"+(s%60<10?"0":"")+(s%60)}
@@ -671,11 +706,9 @@ function openCall(name,img,status,lines,mode,ringMs){
   $("#call-name").textContent=name;
   $("#call-ava").src=img;$("#call-ava").classList.toggle("talking",mode==="out"&&!ringMs);
   $("#call-status").textContent=status;
-  stopCallTyping();callDone=false;
+  stopCallTyping();callDone=false;callHeardLast=false;callCurFinal=false;
   $("#call-screen").classList.remove("talking");
   $("#call-script").style.display="none";$("#call-script-text").textContent="";
-  $("#call-tap-hint").style.display="none";
-  $("#call-tap-hint").textContent="👆 화면을 탭하면 다음 말이 나와요";
   $("#call-actions").style.display=mode==="in"?"flex":"none";
   $("#call-grid").style.display=mode==="out"?"grid":"none";
   if(mode==="out"&&ringMs){
@@ -693,8 +726,7 @@ function startTalking(){
   $("#call-grid").style.display="grid";
   $("#call-screen").classList.add("talking");
   var sc=$("#call-script");sc.style.display="block";
-  $("#call-tap-hint").style.display="block";
-  callDone=false;
+  callDone=false;callHeardLast=false;callCurFinal=false;
   showCallLine(callLines[0],0);
   callIdx=1;callSec=0;
   clearInterval(callInt);
@@ -866,8 +898,24 @@ function addMissedAndVM(vmText){
    seconds, can be swiped up to dismiss, and tapping it opens the
    chat (via the passcode first if the phone got locked meanwhile).
    A second message while it is up bumps it and stacks behind. */
-var bannerTimer=null,bannerCount=0,suppressBannerClick=false;
+var bannerTimer=null,bannerCount=0,suppressBannerClick=false,bannerTarget="kakao";
+var KB_KAKAO_ICO='<svg width="25" height="25" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3C6.5 3 2 6.6 2 11.1c0 2.9 1.9 5.4 4.8 6.8-.2.8-.8 2.9-.9 3.3 0 .3.2.5.5.4.4-.1 4.2-2.7 4.8-3.1.3 0 .5.1.8.1 5.5 0 10-3.6 10-8.1S17.5 3 12 3z"/></svg>';
+var KB_IG_ICO='<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor" stroke="none"/></svg>';
 function showKakaoBanner(text){
+  bannerTarget="kakao";
+  $("#kb-app").textContent="카카오톡";
+  $("#kb-title").textContent="건호❤️";
+  var ico=$("#kb-ico");ico.classList.remove("ig");ico.innerHTML=KB_KAKAO_ICO;
+  showBanner(text);
+}
+function showInstaBanner(text){
+  bannerTarget="insta";
+  $("#kb-app").textContent="Instagram";
+  $("#kb-title").textContent="keonho.zip";
+  var ico=$("#kb-ico");ico.classList.add("ig");ico.innerHTML=KB_IG_ICO;
+  showBanner(text);
+}
+function showBanner(text){
   var b=$("#kakao-banner");
   $("#kb-text").textContent=text;
   $("#kb-when").textContent="지금";
@@ -893,8 +941,16 @@ function openKakaoFromBanner(){
   hideKakaoBanner();
   if($("#call-screen").classList.contains("open"))return;
   if(state==="lock"||state==="passcode"){
-    pendingApp="kakao";
+    pendingApp=bannerTarget==="insta"?"insta":"kakao";
     if(state==="lock")show("passcode");
+    return;
+  }
+  if(bannerTarget==="insta"){
+    /* DM 배너를 누르면 스토리에서 바로 건호 DM 방으로 */
+    if(typeof closeStory==="function")closeStory();
+    openApp("insta");
+    $("#ig-dm").classList.add("open");
+    openDmRoom("keonho");
     return;
   }
   openApp("kakao");
@@ -1001,10 +1057,13 @@ function incomingKeonho(lines,vmText,status){
     hangupKakao("decline");
   };
   $("#call-end").onclick=function(){
+    /* 最後のセリフ「이따 봐」まで聞いて切ったら、追いカトクは来ない。
+       途中で切った時だけ「아직 할 말이 있는데」が来る */
+    var heardLast=callHeardLast;
     closeCall();
     RECENT.unshift({name:"건호❤️",img:IMG.duo_new_1,sub:"수신 통화 · "+fmtSec(callSec),time:"지금"});
     renderRecent();
-    hangupKakao("end");
+    if(!heardLast)hangupKakao("end");
   };
 }
 function outgoingKeonho(){
@@ -1506,8 +1565,8 @@ var DM_ROOMS={
     ["time","오늘 오후 5:40"],
     ["them","형, 성현이 스토리에도 좋아요 눌렀더라?"],
     ["me","그냥 친구니까 눌렀지 ㅋㅋ 질투해?"],
-    ["them","…조금. 내 스토리에는 하트 3개 눌러줘"],
-    ["me","알겠어 알겠어 💚💚💚"],
+    ["them","…조금. 내 스토리 전부 하트 눌러줘"],
+    ["me","알겠어 알겠어 💚💚💚💚"],
     ["them","형 스토리 봤어? 나 태그해줘 💚"],
     ["seen","읽음"]
   ],replies:["형 답장 빠르네 ㅎㅎ 좋아 💚","나도 방금 형 생각하고 있었어","스토리 올리면 제일 먼저 볼게","사랑해 💚"]},
@@ -1727,6 +1786,41 @@ $("#stories").innerHTML=STORIES.map(function(s,i){
     +'</span><span class="s-label">'+s.name+"</span></button>";
 }).join("");
 var storyIdx=0,slideIdx=0,storyTimer=null;
+/* 좋아요는 슬라이드마다 기억해 둠 (다시 봐도 하트가 남아 있음).
+   건호 스토리를 전부 좋아요하면, 건호가 알아채고 DM을 보내옴 */
+var storyLiked={},keonhoStoryDmSent=false;
+function keonhoLikedCount(){
+  var s=STORIES.filter(function(x){return x.key==="keonho"})[0];
+  return s.slides.filter(function(_,i){return storyLiked["keonho:"+i]}).length;
+}
+function keonhoDmArrives(text){
+  var room=DM_ROOMS.keonho;
+  if(room.msgs.length&&room.msgs[room.msgs.length-1][0]==="seen")room.msgs.pop();
+  room.msgs.push(["them",text]);
+  room.prev=text;room.time="지금";
+  var viewing=$("#ig-room").classList.contains("open")&&dmCurrent==="keonho";
+  if(viewing){
+    var sc=$("#dm-scroll");
+    sc.insertAdjacentHTML("beforeend",dmBubble("them",text));
+    sc.scrollTop=sc.scrollHeight;
+    room.unread=0;
+  }else{
+    room.unread=(room.unread||0)+1;
+    showInstaBanner(text);
+  }
+  renderDmList();
+  syncInstaBadge();
+}
+function sendKeonhoStoryDm(){
+  var msgs=[
+    "형!! 내 스토리 하트 전부 눌렀네? 💚💚💚💚",
+    "하나도 안 빠뜨린 거 다 봤어 ㅎㅎ",
+    "역시 우리 형 🐢💚 사랑해"
+  ];
+  msgs.forEach(function(m,i){
+    setTimeout(function(){keonhoDmArrives(m)},900+i*1500);
+  });
+}
 function showSlide(){
   var s=STORIES[storyIdx],sl=s.slides[slideIdx];
   $("#story-img").src=sl.img;
@@ -1734,7 +1828,7 @@ function showSlide(){
   $("#story-name").textContent=s.name+(s.cf?" · 친한 친구 💚":"");
   $("#story-when").textContent=sl.when;
   $("#story-cap").textContent=sl.cap;
-  $("#story-like").classList.remove("liked");
+  $("#story-like").classList.toggle("liked",!!storyLiked[s.key+":"+slideIdx]);
   $("#story-bars").innerHTML=s.slides.map(function(_,i){
     return '<i class="'+(i<slideIdx?"done":i===slideIdx?"now":"")+'"><b></b></i>';
   }).join("");
@@ -1762,10 +1856,24 @@ $("#story-prev").addEventListener("click",function(){
 });
 $("#story-close").addEventListener("click",closeStory);
 $("#story-like").addEventListener("click",function(e){
-  this.classList.toggle("liked");
-  if(this.classList.contains("liked")){
-    hearts(e.clientX,e.clientY);
-    toast(STORIES[storyIdx].key==="keonho"?"건호 스토리에 하트 💚 (3개 눌러달래요)":"스토리에 좋아요를 눌렀어요");
+  var s=STORIES[storyIdx],id=s.key+":"+slideIdx;
+  storyLiked[id]=!storyLiked[id];
+  this.classList.toggle("liked",storyLiked[id]);
+  if(!storyLiked[id])return;
+  hearts(e.clientX,e.clientY);
+  if(s.key!=="keonho"){
+    toast("스토리에 좋아요를 눌렀어요");
+    return;
+  }
+  var n=keonhoLikedCount(),total=s.slides.length;
+  if(n<total){
+    toast("건호 스토리 하트 💚 "+n+"/"+total+"개");
+  }else if(!keonhoStoryDmSent){
+    keonhoStoryDmSent=true;
+    toast("건호 스토리 하트 전부 💚💚💚💚");
+    sendKeonhoStoryDm();
+  }else{
+    toast("건호 스토리 하트 전부 💚");
   }
 });
 $("#story-form").addEventListener("submit",function(e){
@@ -2291,7 +2399,7 @@ setInterval(function(){
     setTimeout(function(){
       if(state!=="lock"&&!$("#call-screen").classList.contains("open")){
         incomingKeonho(
-          ["형, 지금 뭐 해? 목소리 듣고 싶어서 전화했어","아까 성현이 스토리 봤지? …내 스토리도 봐줘. 하트 3개","이따 강의 끝나고 같이 밥 먹자. 내가 사줄게 💚","사랑해. 이따 봐 🐢"],
+          ["형, 지금 뭐 해? 목소리 듣고 싶어서 전화했어","아까 성현이 스토리 봤지? …내 스토리도 봐줘. 하트 전부 눌러줘","이따 강의 끝나고 같이 밥 먹자. 내가 사줄게 💚","사랑해. 이따 봐 🐢"],
           "형, 전화 안 받네… 이따 꼭 전화해줘. 사랑해 💚");
       }
     },45000);
