@@ -337,7 +337,7 @@ $$("[data-toast]").forEach(function(b){b.addEventListener("click",function(){toa
    KakaoTalk, never the first/oldest message of the conversation */
 var CHATS=[
   {name:"건호❤️",img:IMG.keonho_kakao_profile,prev:"형, 밥 먹었어? 안 먹었으면 내가 사줄게",time:"지금",unread:3,pin:true,main:true},
-  {name:"마틴",img:IMG.member_9,prev:"낭쮼 모르는 사람이 어딨어 ㅋㅋㅋ 보기 좋아, 걱정 마",time:"오후 6:13"},
+  {name:"마틴",img:IMG.member_9,prev:"너네 모르는 사람이 어딨어 ㅋㅋㅋ 보기 좋아, 걱정 마",time:"오후 6:13"},
   {name:"성현",img:IMG.seonghyeon_3,prev:"설마… 어제도 너랑 뭐 했냐고 물어보더라 🙈",time:"오후 5:33",unread:2},
   {name:"제임스 형",img:IMG.james_3,prev:"형 최고예요 💚",time:"오후 4:04"},
   {name:"우리 다섯",img:IMG.group_14,prev:"건호: 주훈이 형 밥 먹었대요 (자랑)",time:"오전 11:20",unread:5},
@@ -524,7 +524,7 @@ var REPLIES=[
   "그거 나한테만 말해준 거지? 🤫",
   "오늘도 수고했어. 일찍 자자 🌙",
   "내일 아침에 깨워주는 거 잊지 마",
-  "낭쮼 최고 💚"
+  "형이랑 있는 게 제일 좋아 💚"
 ];
 var replyIdx=0;
 $("#room-form").addEventListener("submit",function(e){
@@ -864,7 +864,7 @@ $("#lb-heart").addEventListener("click",function(e){
 var NOTES=[
   {title:"건호한테 줄 선물 리스트 🎁",date:"12월 14일",body:"건호한테 줄 선물 리스트 💚\n\n🎄 크리스마스\n· 초코 닮은 거북이 인형 키링 (가방에 달아주기)\n· 목도리 — 건호가 추위 많이 탐\n\n💚 200일 (3월 16일)\n· 손편지 — 이건 무조건\n· 같이 찍은 사진 인화해서 액자\n\n🎂 2월 14일 건호 생일!!\n· 거북이 케이크 (주문제작, 예약 필수)\n· 커플 후드 새 색깔\n\n<span class=\"hl\">암호를 남자친구 생일로 해둔 거, 들키면 안 됨 🙈</span>\n\n선물은 몰래 준비하기. 마틴한테만 살짝 물어보기."},
   {title:"동아리 메모",date:"12월 12일",body:"오늘 동아리:\n· 공연 동선 다시 맞추기\n· 건호 동선 연습 도와주기\n· 과제 마감 금요일\n\n건호가 목 아프다고 했음.\n따뜻한 물 챙겨주기 🍵"},
-  {title:"하고 싶은 말 (연습용)",date:"12월 8일",body:"건호야,\n우리 사귄 지 벌써 100일이 넘었네.\n항상 옆에 있어줘서 고마워.\n과제 힘들 때도 너랑 있으면\n웃게 돼.\n\n<span class=\"hl\">낭쮼은 내가 제일 좋아하는 말이야.</span>\n\n…이거 100일 편지에 쓸까 말까.\n일단 여기 적어둠. 부끄러우니까\n아무도 보면 안 됨!!"},
+  {title:"하고 싶은 말 (연습용)",date:"12월 8일",body:"건호야,\n우리 사귄 지 벌써 100일이 넘었네.\n항상 옆에 있어줘서 고마워.\n과제 힘들 때도 너랑 있으면\n웃게 돼.\n\n<span class=\"hl\">건호라는 이름은 내가 제일 좋아하는 말이야.</span>\n\n…이거 100일 편지에 쓸까 말까.\n일단 여기 적어둠. 부끄러우니까\n아무도 보면 안 됨!!"},
   {title:"장보기 / 챙길 것",date:"12월 5일",body:"· 목도리 (건호가 챙기래)\n· 핫팩 2개 (하나 건호 거)\n· 감기약\n· 초코 닮은 거북이 인형 키링 — 건호 가방에 달아줄 거"},
   {title:"가사 아이디어",date:"11월 28일",body:"느리게 가도 괜찮아\n거북이처럼, 우리 속도로\n네 손 잡고 가면\n어디든 도착할 거야 🐢\n\n— 후렴 후보. 건호한테 먼저 들려주기"}
 ];
@@ -975,17 +975,17 @@ var POSTS=[
   {user:"keonho.zip",ava:IMG.keonho_profile,sub:"동아리방",img:IMG.juhoon_camera,likes:98,cap:"카메라 든 형 📸 내가 찍어줌",cmt:5,time:"48분 전",
    comments:[["juhoon.zip","잘 찍었네 💚","40분",12],["martin.zip","옆에 나도 있는데 왜 형만 봐 ㅋㅋ","35분",8],["keonho.zip","@martin.zip 형은 배경이에요","30분",10],["seonghyeon.zip","사진 분위기 좋다","25분",4],["james.zip","카메라 탐난다 📸","20분",3]]},
   {user:"keonho.zip",ava:IMG.keonho_profile,sub:"",img:IMG.duo_new_1,likes:112,cap:"밤 산책 🌙",cmt:8,time:"1시간 전",
-   comments:[["juhoon.zip","💚","58분",14],["martin.zip","낭쮼 또 둘이만 갔네 ㅋㅋ","52분",9],["seonghyeon.zip","사진 누가 찍어줌??","47분",6],["james.zip","다음엔 나도 끼워줘 📸","40분",5],["keonho.zip","@james.zip 안 돼 형","38분",11],["seonghyeon.zip","ㅋㅋㅋㅋㅋㅋ","35분",4],["martin.zip","이거 거의 커플 사진 아니냐","21분",7],["juhoon.zip","아니야 ㅋㅋ","18분",8]]},
+   comments:[["juhoon.zip","💚","58분",14],["martin.zip","너네 또 둘이만 갔네 ㅋㅋ","52분",9],["seonghyeon.zip","사진 누가 찍어줌??","47분",6],["james.zip","다음엔 나도 끼워줘 📸","40분",5],["keonho.zip","@james.zip 안 돼 형","38분",11],["seonghyeon.zip","ㅋㅋㅋㅋㅋㅋ","35분",4],["martin.zip","이거 거의 커플 사진 아니냐","21분",7],["juhoon.zip","아니야 ㅋㅋ","18분",8]]},
   {user:"keonho.zip",ava:IMG.keonho_profile,sub:"학교 앞 카페",img:IMG.duo_new_8,likes:87,cap:"형이랑 카페에서 피자 🍕 형이 사줌 💚",cmt:6,time:"3시간 전",
    comments:[["juhoon.zip","다음엔 네가 사줘 ㅋㅋ","3시간",9],["seonghyeon.zip","둘이 뭐해요 ㅋㅋㅋ","3시간",5],["keonho.zip","@juhoon.zip 알겠어 형 💚","2시간",7],["martin.zip","나도 사줘","2시간",3],["james.zip","학식 사진은 왜 없어","1시간",2],["keonho.zip","먹느라 바빴어요 형","1시간",4]]},
   {user:"juhoon.zip",ava:IMG.juhoon_9,sub:"",img:IMG.juhoon_7,likes:64,cap:"강의 끝나고 계단에서 🐢 사진은 건호가 골라줌",cmt:4,time:"어제",
-   comments:[["keonho.zip","이 사진 내가 제일 좋아해 💚","어제",12],["martin.zip","낭쮼 또 시작이네 ㅋㅋ","어제",6],["seonghyeon.zip","형, 계단에서 뭐해요 ㅋㅋ","어제",3],["james.zip","다음엔 내가 찍어줄게 📸","어제",4]]},
+   comments:[["keonho.zip","이 사진 내가 제일 좋아해 💚","어제",12],["martin.zip","너네 또 시작이네 ㅋㅋ","어제",6],["seonghyeon.zip","형, 계단에서 뭐해요 ㅋㅋ","어제",3],["james.zip","다음엔 내가 찍어줄게 📸","어제",4]]},
   {user:"martin.zip",ava:IMG.martin_5,sub:"동아리방 앞",img:IMG.duo_4,likes:73,cap:"주훈이랑 동아리 끝나고 📸",cmt:5,time:"2일 전",
    comments:[["keonho.zip","형 나도 끼워줘…","2일",10],["juhoon.zip","ㅋㅋㅋ 다음엔 셋이 찍자","2일",6],["martin.zip","@keonho.zip 질투하네 ㅋㅋ","2일",8],["seonghyeon.zip","건호 삐졌어요","1일",5],["james.zip","사진 잘 나왔다","1일",3]]},
   {user:"seonghyeon.zip",ava:IMG.seonghyeon_1,sub:"",img:IMG.seonghyeon_santa,likes:86,cap:"주훈이 형이랑 산타 모자 🎅",cmt:4,time:"3일 전",
    comments:[["juhoon.zip","모자 너무 커 ㅋㅋㅋ","3일",6],["keonho.zip","형 산타 모자 나랑도 써줘 😤","3일",8],["martin.zip","둘 다 체크 재킷이네 ㅋㅋ","2일",4],["james.zip","다음엔 내가 찍어줄게 📸","2일",3]]},
   {user:"james.zip",ava:IMG.james_5,sub:"",img:IMG.james_2,likes:66,cap:"새 카메라 테스트 📸",cmt:4,time:"4일 전",
-   comments:[["martin.zip","오 형, 잘 찍혔어요","4일",5],["juhoon.zip","형, 제 사진도 찍어주세요 📸","4일",4],["keonho.zip","형, 주훈이 형이랑 둘이 찍어주세요 💚","3일",7],["seonghyeon.zip","낭쮼 전용 사진사네 ㅋㅋ","3일",6]]}
+   comments:[["martin.zip","오 형, 잘 찍혔어요","4일",5],["juhoon.zip","형, 제 사진도 찍어주세요 📸","4일",4],["keonho.zip","형, 주훈이 형이랑 둘이 찍어주세요 💚","3일",7],["seonghyeon.zip","너네 전용 사진사네 ㅋㅋ","3일",6]]}
 ];
 function fmtNum(n){return n.toString().replace(/\B(?=(\d{3})+(?!\d))/g,",")}
 $("#ig-posts").innerHTML=POSTS.map(function(p,i){
@@ -1196,7 +1196,7 @@ $("#ig-cmt-form").addEventListener("submit",function(e){
   toast("댓글을 달았어요 💚");
 });
 $$("[data-share-post]").forEach(function(b){b.addEventListener("click",function(){toast("공유는 건호한테만 💚")})});
-$$("[data-postmore]").forEach(function(b){b.addEventListener("click",function(){toast("이 게시물은 낭쮼 전용이에요 💚")})});
+$$("[data-postmore]").forEach(function(b){b.addEventListener("click",function(){toast("이 게시물은 우리 전용이에요 💚")})});
 $$("[data-save-post]").forEach(function(b){
   b.addEventListener("click",function(){
     var on=b.classList.toggle("saved");
@@ -1303,7 +1303,7 @@ var IG_CMT_POOL=[
   [["seonghyeon.zip","형 멋있어요","2일",4],["keonho.zip","💚💚","2일",7],["james.zip","사진 누가 찍었어","1일",3]]
 ];
 var IG_KEONHO_CMTS=[
-  [["juhoon.zip","💚💚","3시간",8],["martin.zip","낭쮼 또 시작이네 ㅋㅋ","2시간",5],["seonghyeon.zip","둘이 뭐해요","1시간",4]],
+  [["juhoon.zip","💚💚","3시간",8],["martin.zip","너네 또 시작이네 ㅋㅋ","2시간",5],["seonghyeon.zip","둘이 뭐해요","1시간",4]],
   [["juhoon.zip","잘 나왔네 💚","어제",7],["james.zip","다음엔 나도 끼워줘 📸","어제",4],["keonho.zip","@james.zip 안 돼 형","어제",9]],
   [["martin.zip","형만 보네 ㅋㅋ","2일",6],["juhoon.zip","ㅋㅋㅋ","2일",5],["seonghyeon.zip","사진 분위기 좋다","1일",3]]
 ];
@@ -1412,7 +1412,7 @@ function openIgPost(p,group,owner){
   var vc=$("#ig-detail-viewc");if(vc)vc.addEventListener("click",showComments);
   $("#ig-detail-addc").addEventListener("click",showComments);
   $("#ig-detail-share").addEventListener("click",function(){toast("공유는 건호한테만 💚")});
-  $("#ig-detail-more").addEventListener("click",function(){toast("이 게시물은 낭쮼 전용이에요 💚")});
+  $("#ig-detail-more").addEventListener("click",function(){toast("이 게시물은 우리 전용이에요 💚")});
   $("#ig-detail-save").addEventListener("click",function(){
     d.saved=!d.saved;
     this.innerHTML=d.saved?IG_SAVE_FILL:IG_SAVE;
@@ -1446,7 +1446,7 @@ var REELS=[
   {user:"james.zip",ava:IMG.james_5,img:IMG.james_1,cap:"카메라 들고 산책 📸",audio:"원본 오디오 · james.zip",likes:"47",cmts:"3"}
 ];
 var REEL_COMMENTS=[
-  [["juhoon.zip","💚💚","1시간",8],["martin.zip","낭쮼 릴스까지 ㅋㅋ","52분",6],["seonghyeon.zip","둘이 뭐해요","40분",4],["james.zip","다음엔 내가 찍어줄게","31분",3],["keonho.zip","형이 제일 예뻐","20분",9]],
+  [["juhoon.zip","💚💚","1시간",8],["martin.zip","너네 릴스까지 ㅋㅋ","52분",6],["seonghyeon.zip","둘이 뭐해요","40분",4],["james.zip","다음엔 내가 찍어줄게","31분",3],["keonho.zip","형이 제일 예뻐","20분",9]],
   [["keonho.zip","형 계단에서 넘어지지 마","어제",7],["martin.zip","주훈이 릴스 올렸네","어제",3],["seonghyeon.zip","ㅋㅋㅋ","어제",2],["james.zip","잘 찍혔다","어제",3]],
   [["juhoon.zip","어이 ㅋㅋㅋ","2시간",4],["keonho.zip","성현아 정장 멋있네","1시간",3],["martin.zip","나도 정장 입을래","1시간",2]],
   [["juhoon.zip","연습 수고했어","3시간",5],["keonho.zip","형, 나도 연습 갈래요","2시간",3],["seonghyeon.zip","형, 내일 1교시 잊지 마세요","2시간",4]],
@@ -1481,14 +1481,14 @@ $$("#ig-reels [data-reel-comment]").forEach(function(b){
   });
 });
 $$("#ig-reels [data-share-post]").forEach(function(b){b.addEventListener("click",function(){toast("공유는 건호한테만 💚")})});
-$$("#ig-reels [data-postmore]").forEach(function(b){b.addEventListener("click",function(){toast("이 릴스는 낭쮼 전용이에요 💚")})});
+$$("#ig-reels [data-postmore]").forEach(function(b){b.addEventListener("click",function(){toast("이 릴스는 우리 전용이에요 💚")})});
 
 /* notifications */
 var IG_NOTIFS=[
   {sec:"오늘"},
   {ava:IMG.member_4,html:"<b>keonho.zip</b>님이 회원님의 게시물을 좋아합니다.",when:"12분",thumb:IMG.juhoon_7},
   {ava:IMG.duo_new_2,html:"<b>keonho.zip</b>님이 댓글을 남겼습니다: 이 사진 내가 제일 좋아해 💚",when:"32분",thumb:IMG.juhoon_8},
-  {ava:IMG.martin_2,html:"<b>martin.zip</b>님이 회원님을 언급했습니다: 낭쮼 또 시작이네 ㅋㅋ",when:"1시간",thumb:IMG.group_3},
+  {ava:IMG.martin_2,html:"<b>martin.zip</b>님이 회원님을 언급했습니다: 너네 또 시작이네 ㅋㅋ",when:"1시간",thumb:IMG.group_3},
   {sec:"이번 주"},
   {ava:IMG.seonghyeon_1,html:"<b>seonghyeon.zip</b>님이 회원님을 팔로우하기 시작했습니다.",when:"2일",follow:true},
   {ava:IMG.james_2,html:"<b>james.zip</b>님이 회원님의 게시물을 좋아합니다.",when:"3일",thumb:IMG.juhoon_12},
@@ -1568,14 +1568,14 @@ window.__igReset=function(){igTab("feed")};
     var mileDate=new Date(start.getTime()+(nextMile-1)*86400000);
     var remain=nextMile-days;
     var pct=days%100===0?100:days%100;
-    $("#anni-card").innerHTML='<span class="a-k">💚 낭쮼 기념일 · 8월 29일부터</span>'
+    $("#anni-card").innerHTML='<span class="a-k">💚 우리 기념일 · 8월 29일부터</span>'
       +'<span class="a-big" style="display:block">건호랑 사귄 지 <b>'+days+'일째</b></span>'
       +'<span class="a-sub" style="display:block">'+(remain===0?"오늘은 "+nextMile+"일이에요! 🎉":nextMile+"일까지 D-"+remain+" · "+(mileDate.getMonth()+1)+"월 "+mileDate.getDate()+"일")
       +" · 1주년은 8월 29일</span>"
       +'<span class="anni-bar" style="display:block"><i style="width:'+pct+'%"></i></span>';
     $("#anni-card").addEventListener("click",function(e){
       hearts(e.clientX,e.clientY);
-      toast("사귄 지 "+days+"일째 💚 낭쮼 최고");
+      toast("사귄 지 "+days+"일째 💚 앞으로도 같이");
     });
   })();
   var EVENTS=[
@@ -1992,7 +1992,7 @@ var ROOMS={
     ["martin","그래 ㅋㅋ 건호 깨우는 건 네 담당이지","오후 6:11"],
     ["martin","그리고 둘이 너무 붙어 있지 마. 동아리 애들 앞에서는 적당히 ㅎㅎ","오후 6:12"],
     ["me","…티 많이 나? 🙈","오후 6:12"],
-    ["martin","낭쮼 모르는 사람이 어딨어 ㅋㅋㅋ 보기 좋아, 걱정 마","오후 6:13"]
+    ["martin","너네 모르는 사람이 어딨어 ㅋㅋㅋ 보기 좋아, 걱정 마","오후 6:13"]
   ],replies:["좋아, 그렇게 해","강의실에서 보자","건호한테도 전해줘 ㅋㅋ"]},
   james:{title:"제임스 형",sub:"사진 담당 📸",img:IMG.james_3,msgs:[
     ["james","주훈아 어제 사진 잘 나왔더라 📸","오후 4:01"],
@@ -2140,7 +2140,7 @@ document.addEventListener("submit",function(e){
   if(!text)return;
   var isKeonho=currentRoom==="keonho";
   var jealousChoice=isKeonho&&jealousPending&&(/후배 여자애/.test(text)||/차단할게/.test(text)||/질투했냐/.test(text));
-  var special=isKeonho&&(jealousChoice||/사랑해/.test(text)||/헤어지자/.test(text)||/성현/.test(text)||/낭쮼/.test(text));
+  var special=isKeonho&&(jealousChoice||/사랑해/.test(text)||/헤어지자/.test(text)||/성현/.test(text));
   var seongPlay=currentRoom==="seonghyeon"&&(/놀자|놀러|카페|만나자|데이트/.test(text));
   if(!special&&!seongPlay&&isKeonho)return; /* original handler */
   e.preventDefault();e.stopPropagation();
@@ -2198,11 +2198,6 @@ document.addEventListener("submit",function(e){
     keonhoReplyLater("…성현이랑 뭐 했는데? 😤 나랑은 언제 놀아줘",600);
     return;
   }
-  if(isKeonho&&/낭쮼/.test(text)){
-    heartsRain();
-    keonhoReplyLater("낭쮼은 우리 이름이잖아 💚 제일 좋아하는 말이야",600);
-    return;
-  }
   /* other rooms generic reply */
   var room=ROOMS[currentRoom];
   if(room){
@@ -2228,7 +2223,7 @@ var IM_THREADS=[
     ["them","점심도 같이 먹고 쉬는 시간마다 붙어 있잖아"],
     ["them","아까도 건호가 너 목도리 챙겨주던데"],
     ["me","ㅎㅎ 그냥 잘 맞아서 그래"]
-  ],replies:["ㅋㅋㅋㅋ 알겠어","내일도 건호 옆자리 앉을 거지?","낭쮼 최고 💚"]},
+  ],replies:["ㅋㅋㅋㅋ 알겠어","내일도 건호 옆자리 앉을 거지?","너네 진짜 최고 💚"]},
   {name:"서연",tag:"같은 조",color:"#e94f7a",time:"오후 2:05",day:"오늘",msgs:[
     ["them","주훈아 내일 조 모임 3시인 거 알지?"],
     ["me","응! 발표 자료 내가 정리해 갈게"],
@@ -2247,7 +2242,7 @@ var IM_THREADS=[
   {name:"하은",tag:"같은 조",color:"#f28c28",time:"월요일",day:"월요일",msgs:[
     ["them","주훈아 내일 1교시 강의실 자리 맡아줄까?"],
     ["me","고마워! 건호 옆자리도 비워줘 🙏"],
-    ["them","ㅋㅋㅋ 당연하지. 낭쮼 자리는 세트로"],
+    ["them","ㅋㅋㅋ 당연하지. 너네 자리는 세트로"],
     ["me","최고야 💚 커피 살게"],
     ["them","약속! 내일 일찍 와"]
   ],replies:["내일 봐!","커피 약속 기억해 ☕","ㅋㅋㅋ 알겠어"]}
@@ -2361,7 +2356,7 @@ $$("#app-clock .set-row").forEach(function(row){
 /* ================= notes extra + hidden PS ================= */
 var EXTRA_NOTES=[
   {title:"건호한테 보낼 편지 초안 💌",date:"12월 15일",body:"건호야.\n\n처음엔 그냥 같은 수업을 듣는 사이였는데\n어느새 내 하루는 전부 너로 가득해.\n\n밥 먹었는지 물어봐 주는 것도,\n성현이랑 놀면 질투하는 것도,\n전부 다 좋아.\n\n<span class=\"hl\">앞으로도 계속 내 옆에 있어줘.</span>\n\n— 주훈"},
-  {title:"가사 메모 — 우리 이야기",date:"12월 10일",body:"[1절]\n느리게 걷는 거북이처럼\n네 속도에 맞출게\n\n[후렴]\n낭쮼, 우리 이름 부르면\n세상이 초록색으로 물들어 💚\n\n[브릿지]\n2월 14일, 네 생일엔\n내 마음을 케이크에 담아줄게 🎂\n\n— 건호한테 제일 먼저 들려주기"}
+  {title:"가사 메모 — 우리 이야기",date:"12월 10일",body:"[1절]\n느리게 걷는 거북이처럼\n네 속도에 맞출게\n\n[후렴]\n건호야, 네 이름 부르면\n세상이 초록색으로 물들어 💚\n\n[브릿지]\n2월 14일, 네 생일엔\n내 마음을 케이크에 담아줄게 🎂\n\n— 건호한테 제일 먼저 들려주기"}
 ];
 EXTRA_NOTES.forEach(function(n){
   var b=document.createElement("button");b.className="note-card";
@@ -2458,7 +2453,7 @@ var DM_ROOMS={
     ["them","형 오늘 게시물 사진 내가 골라준 거네 ㅎㅎ"],
     ["me","응 네가 제일 예쁘다고 했잖아"],
     ["them","댓글도 달았어. 확인했어?"],
-    ["me","봤어 ㅋㅋㅋ 마틴이 낭쮼 또 시작이래"],
+    ["me","봤어 ㅋㅋㅋ 마틴이 너네 또 시작이래"],
     ["them","틀린 말 아니잖아 💚"],
     ["time","오늘 오후 5:40"],
     ["them","형, 성현이 스토리에도 좋아요 눌렀더라?"],
@@ -2486,7 +2481,7 @@ var DM_ROOMS={
     ["time","어제 오후 8:31"],
     ["them","다음에 둘이 커플 사진 찍어줄게 📸"],
     ["me","형 진짜요? 건호한테 말해둘게요"],
-    ["them","ㅎㅎ 낭쮼 커플 사진 가자"]
+    ["them","ㅎㅎ 너네 커플 사진 가자"]
   ],replies:["기대해 📸","ㅎㅎ 좋아"]}
 };
 var dmCurrent="keonho",dmReplyIdx={};
@@ -3083,7 +3078,7 @@ $$("#pin-chip button").forEach(function(b){
       p.liked=!p.liked;p.likes+=p.liked?1:-1;
       if(p.liked){
         hearts(e.clientX,e.clientY);
-        if(p.hot)toast("핫게 유지 중 🔥 낭쮼 목격담은 계속된다");
+        if(p.hot)toast("핫게 유지 중 🔥 두 사람 목격담은 계속된다");
       }
       renderEta();openEtaPost(i,true);
     });
@@ -3143,16 +3138,16 @@ var guestSec=document.createElement("section");
 guestSec.className="appview";guestSec.id="app-guest";guestSec.style.background="#fdf6ec";
 guestSec.innerHTML='<div class="app-head"><button class="back-btn" data-guest-close aria-label="홈으로" style="color:#c46a1b"><svg width="13" height="22" viewBox="0 0 13 22" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M11 2 2 11l9 9"/></svg></button><h2>방명록 💌</h2></div>'
   +'<div class="app-scroll" style="padding:0 16px">'
-  +'<p style="font-size:12.5px;color:#9a7b4f;line-height:1.7;margin:2px 2px 14px">낭쮼 휴대폰을 엿본 소감을 남겨주세요 💚<br>개인정보는 수집하지 않아요. 쓴 글은 이 화면에서만 보여요.</p>'
+  +'<p style="font-size:12.5px;color:#9a7b4f;line-height:1.7;margin:2px 2px 14px">주훈이의 휴대폰을 엿본 소감을 남겨주세요 💚<br>개인정보는 수집하지 않아요. 쓴 글은 이 화면에서만 보여요.</p>'
   +'<form id="guest-form" style="background:#fff;border-radius:19px;padding:15px 16px;box-shadow:0 2px 10px rgba(160,120,60,.08);margin-bottom:16px">'
   +'<input id="guest-name" type="text" placeholder="닉네임 (예: 코어)" maxlength="16" autocomplete="off" style="width:100%;border:0;background:#faf3e7;border-radius:12px;padding:12px 14px;font-family:inherit;font-size:14px;outline:none;min-height:46px;margin-bottom:9px">'
-  +'<textarea id="guest-text" placeholder="소감을 적어주세요… 낭쮼 최고 💚" maxlength="160" rows="3" style="width:100%;border:0;background:#faf3e7;border-radius:12px;padding:12px 14px;font-family:inherit;font-size:14px;outline:none;resize:none"></textarea>'
+  +'<textarea id="guest-text" placeholder="소감을 적어주세요… 두 사람 최고 💚" maxlength="160" rows="3" style="width:100%;border:0;background:#faf3e7;border-radius:12px;padding:12px 14px;font-family:inherit;font-size:14px;outline:none;resize:none"></textarea>'
   +'<button type="submit" style="width:100%;margin-top:10px;background:#2f7d43;color:#fff;font-weight:900;font-size:15px;border-radius:14px;padding:14px;min-height:50px">방명록에 남기기 💌</button></form>'
   +'<div id="guest-list"></div></div>';
 $("#screen").insertBefore(guestSec,$("#lightbox"));
 var GUESTS=[
-  {name:"코어 🐢",text:"암호가 건호 생일인 거에서 이미 졌어요… 낭쮼 최고 💚",when:"방금 전",likes:214},
-  {name:"낭쮼단",text:"성현한테 질투하는 건호 너무 귀여워서 전화까지 받았어요 ㅋㅋㅋ",when:"12분 전",likes:103},
+  {name:"코어 🐢",text:"암호가 건호 생일인 거에서 이미 졌어요… 두 사람 최고 💚",when:"방금 전",likes:214},
+  {name:"초코쿠키단",text:"성현한테 질투하는 건호 너무 귀여워서 전화까지 받았어요 ㅋㅋㅋ",when:"12분 전",likes:103},
   {name:"거북이집사",text:"숨겨진 앨범 찾았다!! 다들 즐겨찾기 눌러보세요 🤫",when:"1시간 전",likes:87}
 ];
 function renderGuests(){
