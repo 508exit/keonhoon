@@ -1,4 +1,4 @@
-.5l1-2a9.4 9.4 0 0 1-1.2-2.2l-2.2-.3a1.8 1.8 0 0 1 0-3.6l2.2-.3c.3-.8.7-1.5 1.2-2.2l-1-2A1.8 1.8 0 0 1 5.7 5l2 1c.7-.5 1.4-.9 2.2-1.2l.3-2.2z" transform="scale(.92) translate(1 1)"/><circle cx="12" cy="12" r="3.1" fill="#e9e9ee"/></svg>',
+.4 0 0 1-1.2-2.2l-2.2-.3a1.8 1.8 0 0 1 0-3.6l2.2-.3c.3-.8.7-1.5 1.2-2.2l-1-2A1.8 1.8 0 0 1 5.7 5l2 1c.7-.5 1.4-.9 2.2-1.2l.3-2.2z" transform="scale(.92) translate(1 1)"/><circle cx="12" cy="12" r="3.1" fill="#e9e9ee"/></svg>',
   phone:'<svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 3h3l1.5 4.5-2.2 1.7a13.5 13.5 0 0 0 5.9 5.9l1.7-2.2L21 14.4v3A2.6 2.6 0 0 1 18.2 20C10.4 19.4 4.6 13.6 4 5.8A2.6 2.6 0 0 1 6.6 3z"/></svg>',
   safari:'<svg width="38" height="38" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.4" fill="none" stroke="#d5dbe2" stroke-width="1.4"/><path d="M15.8 8.2 13.4 13.4 8.2 15.8l2.4-5.2z" fill="#1c7ef2"/><path d="M15.8 8.2 13.4 13.4 10.6 10.6z" fill="#ff3b30"/></svg>',
   msg:'<svg width="32" height="32" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3C6.5 3 2 6.9 2 11.7c0 2.7 1.5 5.1 3.9 6.6-.2 1-.7 2.4-1.4 3.4-.2.3.1.7.5.6 1.7-.5 3.3-1.3 4.4-2 .8.2 1.7.3 2.6.3 5.5 0 10-3.9 10-8.7S17.5 3 12 3z"/></svg>',
@@ -273,7 +273,7 @@ var MSGS=[
   {who:"me",text:"헐 귀엽다… 저장했어 💚",time:"오후 6:43"},
   {who:"keonho",img:IMG.dog_poster,time:"오후 6:58"},
   {who:"keonho",text:"쿠키랑 포스터 사진 보냈어. 배경화면 해줘 ㅎㅎ",time:"오후 6:58"},
-  {who:"me",text:"이미 했어 💚 잠금 화면은 쿠키, 홈 화면은 놀이공원 사진이야",time:"오후 6:59"},
+  {who:"me",text:"이미 했어 💚 잠금 화면은 쿠키, 홈 화면은 어깨동무 사진이야",time:"오후 6:59"},
   {who:"keonho",text:"쿠키도 형 보고 싶대 ㅎㅎ",time:"오후 6:59"},
   {who:"me",text:"초코한테도 쿠키 사진 보여줬어 🐢",time:"오후 7:00"},
   {who:"keonho",text:"…그럼 내 휴대폰 배경도 형으로 바꿀게",time:"오후 7:01"},
@@ -473,7 +473,7 @@ var PHOTOS=[
   {src:IMG.duo_date_cafe,who:"keonho",fav:true,cap:"창가 소파에서 사진 고르는 중 📸 건호랑 카페 데이트 💚"},
   {src:IMG.dog_poster,who:"keonho",fav:true,cap:"포스터 앞 쿠키 🍪 너무 귀여워"},
   {src:IMG.keonho_drawing,who:"keonho",fav:true,cap:"건호가 그려준 그림 🎨 아껴둘 거야"},
-  {src:IMG.home_wallpaper,who:"keonho",fav:true,cap:"놀이공원 캐릭터랑 넷이 🎢 홈 화면 배경"},
+  {src:IMG.home_wallpaper,who:"group",cap:"놀이공원 캐릭터랑 넷이 🎢"},
   {src:IMG.duo_new_1,who:"keonho",fav:true,cap:"밤 산책 중 🌙 버스 정류장에서"},
   {src:IMG.duo_new_8,who:"keonho",fav:true,cap:"카페에서 피자랑 감자튀김 🍕"},
   {src:IMG.duo_new_4,who:"keonho",fav:true,cap:"어깨동무하고 웃는 중 💚"},
@@ -493,7 +493,7 @@ var PHOTOS=[
   {src:IMG.keonho_banana,who:"keonho",fav:true,cap:"자고 있는 나한테 바나나 내미는 건호 🍌"},
   {src:IMG.keonho_2,who:"keonho",fav:true,cap:"윙크하는 건호 💚"},
   {src:IMG.juhoon_12,who:"juhoon",fav:true,cap:"노란 셔츠 셀카"},
-  {src:IMG.duo_2,who:"group",cap:"마틴이랑 둘이. 호피 비니"},
+  {src:IMG.duo_2,who:"group",cap:"성현이랑 둘이. 호피 비니는 나 ㅋㅋ"},
   {src:IMG.juhoon_7,who:"juhoon",cap:"계단에 앉아서. 마틴이 찍어줌"},
   {src:IMG.group_3,who:"group",cap:"다 같이 셀카. 건호가 제일 앞에 있음"},
   {src:IMG.seonghyeon_santa,who:"group",cap:"산타 모자 쓴 성현이랑 나 🎅"},
@@ -507,17 +507,17 @@ var PHOTOS=[
   {src:IMG.martin_2,who:"group",cap:"마틴 셀카"},
   {src:IMG.james_2,who:"group",cap:"계단에서 제임스 형"},
   {src:IMG.juhoon_1,who:"juhoon",fav:true,cap:"체크 후드 셀카. 건호한테 보낸 그 사진"},
-  {src:IMG.cake_1,who:"group",fav:true,cap:"1주년 케이크 🎂 다 같이"},
+  {src:IMG.cake_1,who:"group",fav:true,cap:"1주년 케이크 🎂 셋이서"},
   {src:IMG.keonho_4,who:"keonho",fav:true,cap:"위에서 찍은 건호"},
   {src:IMG.juhoon_8,who:"juhoon",fav:true,cap:"체크 재킷 셀카"},
   {src:IMG.group_7,who:"group",cap:"소파에 다 같이. 플레이리스트 커버"},
   {src:IMG.duo_5,who:"group",cap:"마틴이랑 둘이. 장난치는 중 ㅋㅋ"},
-  {src:IMG.duo_1,who:"group",cap:"제임스 형이랑 계단에서. 노란 코트"},
+  {src:IMG.duo_1,who:"group",cap:"제임스 형이랑 성현이 계단에서. 노란 코트"},
   {src:IMG.juhoon_2,who:"juhoon",cap:"후드로 얼굴 반 가리기"},
   {src:IMG.juhoon_9,who:"juhoon",fav:true,cap:"자판기 앞. 인스타 프로필 사진"},
   {src:IMG.group_1,who:"group",cap:"다섯이 나란히 앉은 사진"},
   {src:IMG.juhoon_3,who:"juhoon",fav:true,cap:"브이 가까이 ✌️"},
-  {src:IMG.member_1,who:"juhoon",cap:"비니 쓴 나. 건호가 귀엽대"},
+  {src:IMG.member_1,who:"group",cap:"비니 쓴 성현"},
   {src:IMG.juhoon_10,who:"juhoon",cap:"계단에서 쪼그려 앉기"},
   {src:IMG.group_14,who:"group",cap:"계단 셀카. 다들 포즈 제각각 ㅋㅋ"},
   {src:IMG.juhoon_5,who:"juhoon",cap:"건호가 찍어준 나"},
@@ -538,12 +538,12 @@ var PHOTOS=[
   {src:IMG.seonghyeon_suit,who:"group",cap:"정장 입은 성현. 어이 😎"},
   {src:IMG.group_10,who:"group",cap:"언덕 배경으로 다 같이"},
   {src:IMG.member_8,who:"group",cap:"노란 코트. 계단 난간 너머로"},
-  {src:IMG.group_17,who:"group",cap:"바닥에 누워서 다 같이 ㅋㅋ"},
+  {src:IMG.group_17,who:"keonho",fav:true,cap:"바닥에 누워서 둘이 ㅋㅋ 건호랑"},
   {src:IMG.member_11,who:"group",cap:"옷 고르는 중. 이거 어때?"},
   {src:IMG.group_5,who:"group",cap:"옥상에서 다 같이. 파리 배경"},
-  {src:IMG.trio_1,who:"group",cap:"계단에서 셋이 장난치는 중"},
+  {src:IMG.trio_1,who:"group",cap:"셋이 장난치는 중 ㅋㅋ"},
   {src:IMG.duo_6,who:"group",cap:"마틴이랑 손 뻗어 찍기 ㅋㅋ"},
-  {src:IMG.member_3,who:"juhoon",cap:"선글라스 쓴 나 😎"},
+  {src:IMG.member_3,who:"group",cap:"선글라스 쓴 성현 😎"},
   {src:IMG.group_2,who:"group",cap:"위에서 찍은 다섯. 포즈 제각각"},
   {src:IMG.member_9,who:"group",cap:"계단에서 마틴"},
   {src:IMG.group_6,who:"group",cap:"다 같이 셀카. 건호 얼굴 제일 큼 ㅋㅋ"},
@@ -554,7 +554,7 @@ var PHOTOS=[
   {src:IMG.group_13,who:"group",cap:"동아리방에서 다 같이 셀카"},
   {src:IMG.group_15,who:"group",cap:"복도에서 장난치는 다섯"},
   {src:IMG.group_16,who:"group",cap:"회의 중. 화이트보드 낙서 ㅋㅋ"},
-  {src:IMG.group_18,who:"group",cap:"연습 끝나고 다 같이"},
+  {src:IMG.group_18,who:"group",cap:"연습 끝나고 셋이"},
   {src:IMG.martin_4,who:"group",cap:"셔츠 입은 마틴"},
   {src:IMG.james_4,who:"group",cap:"엄지척 제임스 형"},
   {src:IMG.juhoon_suit,who:"juhoon",fav:true,cap:"셔츠 입은 나. 건호가 찍어줌 💚"}
@@ -876,7 +876,7 @@ var IG_REEL_ICO='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" str
 /* profile grid: same-day photos grouped as carousels */
 var IG_GRID_POSTS=[
   [IMG.juhoon_12,IMG.juhoon_14],
-  [IMG.member_3,IMG.member_1],
+  [IMG.member_2,IMG.juhoon_5],
   [IMG.juhoon_8,IMG.juhoon_7,IMG.juhoon_10,IMG.juhoon_9,IMG.juhoon_11],
   [IMG.juhoon_1,IMG.juhoon_3,IMG.juhoon_2,IMG.juhoon_4],
   [IMG.juhoon_suit],
@@ -972,8 +972,8 @@ var IG_USERS={
     photos:[IMG.myboys_1,IMG.duo_new_1,IMG.keonho_studio,IMG.juhoon_camera,IMG.duo_new_8,IMG.keonho_banana,IMG.keonho_kakao,IMG.myboys_2,IMG.duo_new_4]},
   "martin.zip":{key:"martin",name:"마틴",bio:"대학생 · 댄스 동아리<br>연습이 제일 좋아 🕺",posts:9,followers:156,following:6,
     photos:[IMG.martin_5,IMG.dance_mj,IMG.martin_1,IMG.martin_2,IMG.duo_4,IMG.martin_3,IMG.martin_4,IMG.member_9,IMG.member_10]},
-  "seonghyeon.zip":{key:"seonghyeon",name:"성현",bio:"대학생<br>카페에서 과제 중 ☕",posts:7,followers:132,following:7,
-    photos:[IMG.seonghyeon_santa,IMG.seonghyeon_suit,IMG.member_6,IMG.member_7,IMG.seonghyeon_1,IMG.duo_3,IMG.group_3]},
+  "seonghyeon.zip":{key:"seonghyeon",name:"성현",bio:"대학생<br>카페에서 과제 중 ☕",posts:9,followers:132,following:7,
+    photos:[IMG.seonghyeon_santa,IMG.seonghyeon_suit,IMG.member_6,IMG.member_7,IMG.seonghyeon_1,IMG.duo_3,IMG.member_3,IMG.duo_2,IMG.group_3]},
   "james.zip":{key:"james",name:"제임스 형",bio:"대학생 · 댄스 동아리<br>사진 찍어줄게 📸",posts:8,followers:203,following:6,
     photos:[IMG.james_5,IMG.james_1,IMG.james_2,IMG.james_3,IMG.james_4,IMG.member_12,IMG.member_5,IMG.duo_1]}
 };
@@ -981,6 +981,7 @@ var IG_USERS={
 var IG_USER_GROUPS={};
 IG_USER_GROUPS[IMG.seonghyeon_suit]=[IMG.seonghyeon_suit,IMG.seonghyeon_suit2];
 IG_USER_GROUPS[IMG.seonghyeon_1]=[IMG.seonghyeon_1,IMG.seonghyeon_2,IMG.seonghyeon_3,IMG.seonghyeon_4];
+IG_USER_GROUPS[IMG.member_3]=[IMG.member_3,IMG.member_1];
 function toggleFollow(key){
   if(typeof followingState==="undefined")return;
   var wasOff=followingState[key];
@@ -1153,14 +1154,14 @@ var IG_DETAIL={
   [IMG.juhoon_8]:{cap:"체크 재킷 🧥",likes:103,time:"4일 전",comments:[["keonho.zip","형 이 재킷 진짜 잘 어울려 💚","4일",14],["martin.zip","오 멋있다","4일",6],["seonghyeon.zip","형 코디 천재","3일",5],["james.zip","다음 촬영은 이걸로 📸","3일",4]]},
   [IMG.juhoon_9]:{cap:"자판기 앞 🥤",likes:128,time:"5일 전",comments:[["keonho.zip","내 최애 사진 💚💚","5일",16],["seonghyeon.zip","프사 이거죠 형","5일",7],["martin.zip","음료수 사줘","4일",5]]},
   [IMG.juhoon_2]:{cap:"후드 쓴 날",likes:74,time:"1주 전",comments:[["keonho.zip","얼굴 반만 보여도 귀여워","1주",8],["martin.zip","ㅋㅋㅋ 뭐해","1주",4],["james.zip","분위기 있다","6일",3]]},
-  [IMG.member_3]:{cap:"선글라스 😎",likes:88,time:"2일 전",comments:[["keonho.zip","형 멋있어 💚","2일",10],["martin.zip","오 스타일 좋다","2일",5],["seonghyeon.zip","형, 선글라스 어디 거예요?","1일",3]]},
+  [IMG.member_3]:{user:"seonghyeon.zip",cap:"선글라스 😎",likes:88,time:"2일 전",comments:[["juhoon.zip","오 멋있어 ㅋㅋ","2일",10],["martin.zip","오 스타일 좋다","2일",5],["keonho.zip","선글라스 어디 거야?","1일",3]]},
   [IMG.juhoon_suit]:{cap:"밤 산책 🌙",likes:117,time:"3일 전",comments:[["keonho.zip","형 셔츠 입은 거 제일 좋아 💚","3일",13],["james.zip","분위기 좋다 📸","3일",5],["martin.zip","오 멋있다","2일",4]]},
   [IMG.juhoon_15]:{cap:"옷 고르는 중",likes:69,time:"1주 전",comments:[["keonho.zip","형 그 재킷 사줘? 💚","1주",8],["seonghyeon.zip","형 코디 천재","6일",4],["martin.zip","나도 옷 사러 갈래","6일",3]]},
   /* keonho.zip posts: captions in Keonho's own voice */
   [IMG.duo_date_cafe]:{cap:"창가 소파에서 사진 고르는 중 📸 형이랑 카페 데이트 💚"},
   [IMG.dog_poster]:{cap:"쿠키랑 포스터 🍪 형, 배경화면 해줘 ㅎㅎ"},
   [IMG.keonho_drawing]:{cap:"형 그려봤어 🎨 닮았지?"},
-  [IMG.home_wallpaper]:{cap:"놀이공원에서 형이랑 🎢"},
+  [IMG.home_wallpaper]:{user:"keonho.zip",cap:"놀이공원에서 🎢"},
   [IMG.duo_new_1]:{cap:"형이랑 밤 산책 🌙 버스 정류장에서"},
   [IMG.duo_new_8]:{cap:"형이랑 카페에서 피자 🍕 형이 사줌 💚"},
   [IMG.duo_new_4]:{cap:"형이랑 어깨동무 💚"},
@@ -1187,7 +1188,7 @@ var IG_DETAIL={
   [IMG.member_12]:{user:"james.zip",cap:"캡 모자 쓴 날 🧢"},
   [IMG.member_5]:{user:"james.zip",cap:"재킷 입은 날 🧥"},
   [IMG.member_8]:{user:"james.zip",cap:"노란 코트. 계단 난간 너머로 📸"},
-  [IMG.duo_1]:{user:"james.zip",cap:"주훈이랑 계단에서 📸 노란 코트"},
+  [IMG.duo_1]:{user:"james.zip",cap:"성현이랑 계단에서 📸 노란 코트"},
   [IMG.group_1]:{user:"james.zip",cap:"다섯이 나란히 📸"},
   /* martin.zip posts: Martin's own photos, in Martin's own voice */
   [IMG.martin_5]:{user:"martin.zip",cap:"오늘의 코디 체크 🕺"},
@@ -1199,7 +1200,7 @@ var IG_DETAIL={
   [IMG.member_10]:{user:"martin.zip",cap:"벤치에서 쉬는 중 😎"},
   [IMG.dance_mj]:{user:"martin.zip",cap:"주훈이랑 댄스 동아리 연습 중 🕺"},
   [IMG.duo_4]:{user:"martin.zip",cap:"주훈이랑 동아리 끝나고 📸"},
-  [IMG.duo_2]:{user:"martin.zip",cap:"주훈이랑 호피 비니 ㅋㅋ"},
+  [IMG.duo_2]:{user:"seonghyeon.zip",cap:"주훈이 형이랑 호피 비니 ㅋㅋ"},
   [IMG.duo_5]:{user:"martin.zip",cap:"주훈이랑 장난치는 중 ㅋㅋ"},
   [IMG.duo_6]:{user:"martin.zip",cap:"주훈이랑 손 뻗어 찍기 ㅋㅋ"},
   /* seonghyeon.zip posts */
@@ -1223,9 +1224,9 @@ var IG_OWNERS={juhoon:"juhoon.zip",keonho:"keonho.zip",martin:"martin.zip",james
    list position: that put James's photos under Martin's name (and back). */
 var IG_PHOTO_OWNERS={};
 [[IMG.james_1,IMG.james_2,IMG.james_3,IMG.james_4,IMG.james_5,IMG.member_5,IMG.member_8,IMG.member_12,IMG.duo_1,IMG.group_1,IMG.group_8,IMG.group_10,IMG.group_5,IMG.group_18],"james.zip",
- [IMG.martin_1,IMG.martin_2,IMG.martin_3,IMG.martin_4,IMG.martin_5,IMG.member_9,IMG.member_10,IMG.dance_mj,IMG.duo_2,IMG.duo_4,IMG.duo_5,IMG.duo_6,IMG.group_7,IMG.group_12,IMG.group_17,IMG.group_9,IMG.group_16],"martin.zip",
- [IMG.seonghyeon_1,IMG.seonghyeon_2,IMG.seonghyeon_3,IMG.seonghyeon_4,IMG.seonghyeon_santa,IMG.seonghyeon_suit,IMG.seonghyeon_suit2,IMG.member_6,IMG.member_7,IMG.duo_3,IMG.group_3,IMG.group_14,IMG.group_4,IMG.group_11,IMG.group_15,IMG.trio_1],"seonghyeon.zip",
- [IMG.member_2,IMG.member_11,IMG.cake_1,IMG.group_2,IMG.group_6,IMG.group_13],"juhoon.zip",
+ [IMG.martin_1,IMG.martin_2,IMG.martin_3,IMG.martin_4,IMG.martin_5,IMG.member_9,IMG.member_10,IMG.dance_mj,IMG.duo_4,IMG.duo_5,IMG.duo_6,IMG.group_7,IMG.group_12,IMG.group_9,IMG.group_16],"martin.zip",
+ [IMG.seonghyeon_1,IMG.seonghyeon_2,IMG.seonghyeon_3,IMG.seonghyeon_4,IMG.seonghyeon_santa,IMG.seonghyeon_suit,IMG.seonghyeon_suit2,IMG.member_6,IMG.member_7,IMG.duo_3,IMG.duo_2,IMG.member_1,IMG.member_3,IMG.group_3,IMG.group_14,IMG.group_4,IMG.group_11,IMG.group_15,IMG.trio_1],"seonghyeon.zip",
+ [IMG.member_2,IMG.member_11,IMG.group_17,IMG.cake_1,IMG.group_2,IMG.group_6,IMG.group_13],"juhoon.zip",
  [IMG.member_4],"keonho.zip"].reduce(function(acc,item,i,arr){
   if(i%2===0)acc.push([item,arr[i+1]]);
   return acc;
@@ -2031,7 +2032,7 @@ var ROOMS={
     ["james","주훈아 어제 사진 잘 나왔더라 📸","오후 4:01"],
     ["me","형이 찍어준 거요? 감사해요!","오후 4:02"],
     ["james","건호가 그 사진 배경화면 했던데 ㅎㅎ","오후 4:02"],
-    ["me","진짜요? 제 홈 화면도 둘이 찍은 놀이공원 사진인데…","오후 4:03"],
+    ["me","진짜요? 제 홈 화면도 둘이 어깨동무한 사진인데…","오후 4:03"],
     ["james","둘이 커플 배경화면이네. 다음엔 같이 찍어줄게","오후 4:03"],
     ["me","형 최고예요 💚","오후 4:04"]
   ],replies:["다음에 또 찍어줄게 📸","그 사진 건호한테도 보내줘","ㅎㅎ 보기 좋다"]},
@@ -2441,7 +2442,7 @@ var SECRET=[
   {src:IMG.secret_dog,cap:"쿠키랑 셀카. 둘 다 카메라 보는 중 🍪"},
   {src:IMG.secret_dog_close,cap:"쿠키한테 얼굴 묻힌 셀카"},
   {src:IMG.secret_dog_kiss,cap:"쿠키 뽀뽀 셀카. 흔들렸는데 그래서 더 좋음"},
-  {src:IMG.secret_sleeping,cap:"마지막은 건호가 몰래 찍은 나 ㅋㅋㅋ 자는 모습까지 찍어두다니… 💚"}
+  {src:IMG.keonho_banana,cap:"마지막은 건호가 몰래 찍은 나 ㅋㅋㅋ 자는 모습에 바나나까지… 💚"}
 ];
 $("#hidden-chip").addEventListener("click",function(){
   $("#photo-grid").innerHTML=SECRET.map(function(p){
